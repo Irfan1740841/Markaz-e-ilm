@@ -77,17 +77,17 @@ details.note li{margin:4px 0;max-width:68ch}
 .wa-shell{border:1px solid rgba(92,139,210,.26);background:#0b1426;border-radius:22px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.32)}
 .wa-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:#101d35;border-bottom:1px solid rgba(92,139,210,.2)}
 .wa-me{display:flex;align-items:center;gap:10px}
-.wa-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4c8dff,#2563eb);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem;flex:none;text-transform:uppercase}
+.wa-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#00a884,#005c4b);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem;flex:none;text-transform:uppercase}
 .wa-top-actions{display:flex;gap:6px;align-items:center}
 .btn-sm{padding:5px 11px;font-size:.82rem;border-radius:999px;border:1px solid var(--line);background:#152542;cursor:pointer}
 .btn-sm:hover{border-color:#4c8dff}
 
-/* Stories Bar (Visible to all connected friends) */
+/* Stories Bar */
 .story-strip{padding:12px 14px;background:#0e192e;border-bottom:1px solid rgba(92,139,210,.16)}
 .story-head{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#93abcf;margin-bottom:8px}
 .storybar{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
 .storybubble{flex:0 0 72px;text-align:center;font-size:.75rem;color:#c5d6f0}
-.storybubble button{width:62px;height:62px;border-radius:50%;border:2.5px solid #38a9ff;padding:2.5px;background:#101d35;cursor:pointer;overflow:hidden;display:block;margin:0 auto 4px}
+.storybubble button{width:62px;height:62px;border-radius:50%;border:2.5px solid #00a884;padding:2.5px;background:#101d35;cursor:pointer;overflow:hidden;display:block;margin:0 auto 4px}
 .storybubble.own button{border-style:dashed;border-color:#7aaaff}
 .storybubble img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .storybubble .addstory{display:grid;place-items:center;font-size:1.7rem;color:#63a4ff;width:100%;height:100%}
@@ -97,7 +97,7 @@ details.note li{margin:4px 0;max-width:68ch}
 .story-modal{position:fixed;inset:0;background:rgba(4,8,16,.96);z-index:70;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
 .story-modal-top{display:flex;justify-content:space-between;align-items:center;color:#fff;max-width:480px;width:100%;margin:0 auto}
 .story-prog{height:3px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;max-width:480px;width:100%;margin:0 auto 10px}
-.story-prog i{display:block;height:100%;width:100%;background:#38a9ff}
+.story-prog i{display:block;height:100%;width:100%;background:#00a884}
 .story-modal-body{flex:1;display:grid;place-items:center;overflow:hidden;margin:10px 0}
 .story-modal-body img{max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.5)}
 .story-modal-foot{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;align-items:center}
@@ -110,19 +110,19 @@ details.note li{margin:4px 0;max-width:68ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #273e63;background:#12203a;border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font-size:.88rem}
 .chip .mini-av{width:24px;height:24px;border-radius:50%;background:#26467a;display:grid;place-items:center;font-size:.75rem;font-weight:700;text-transform:uppercase}
-.chip[aria-pressed="true"]{background:#1d4ed8;border-color:#60a5fa;color:#fff;font-weight:600}
+.chip[aria-pressed="true"]{background:#005c4b;border-color:#00a884;color:#fff;font-weight:600}
 .dmadd{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
 .dmadd .field{max-width:210px;padding:6px 12px;border-radius:999px;font-size:.88rem}
 .req-box{margin-top:8px;padding:8px 10px;border-radius:12px;background:#13223d;font-size:.86rem}
 
 /* Active Chat Box */
-.chat-stage{display:flex;flex-direction:column;background:#08101f}
+.chat-stage{display:flex;flex-direction:column;background:#0b141a;position:relative}
 .peer-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#111f38;border-bottom:1px solid rgba(92,139,210,.2)}
 .peer-info{display:flex;align-items:center;gap:10px;min-width:0}
 .peer-meta{display:flex;flex-direction:column;line-height:1.2}
 .peer-meta strong{font-size:.98rem;color:#f0f6ff}
 .peer-sub{font-size:.76rem;color:#8fa8cc}
-.peer-sub.typing{color:#4ade80;font-weight:600}
+.peer-sub.typing{color:#25d366;font-weight:600}
 .cam-controls{display:flex;gap:6px;align-items:center}
 .cam-btn{padding:6px 11px;border-radius:999px;border:1px solid #2c4773;background:#162847;font-size:.8rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .cam-btn.on{background:#dc2626;border-color:#f87171;color:#fff}
@@ -134,24 +134,126 @@ details.note li{margin:4px 0;max-width:68ch}
 .cam-tag{position:absolute;left:8px;bottom:6px;background:rgba(0,0,0,.68);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:999px}
 .cam-mute-badge{position:absolute;right:8px;top:6px;background:rgba(16,185,129,.22);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;font-size:.66rem;padding:1px 7px;border-radius:999px}
 
-/* Messages */
-#msgs{height:min(52vh,440px);overflow-y:auto;padding:14px;background:radial-gradient(circle at 20% 20%,rgba(37,99,235,.07),transparent 45%),#08101f;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:min(82%,430px);padding:8px 11px 6px;border-radius:14px 14px 14px 4px;background:#15233c;border:1px solid #24395e;align-self:flex-start;min-width:90px;overflow-wrap:anywhere;position:relative}
-.msg.mine{align-self:flex-end;background:#16386b;border-color:#2b5ca3;border-radius:14px 14px 4px 14px}
-.who{font-size:.72rem;color:#8fa8cc;display:flex;gap:8px;justify-content:space-between;margin-bottom:2px}
-.who button{border:0;background:none;color:var(--bad);cursor:pointer;font-size:.72rem;padding:0}
-.msg img{display:block;max-width:100%;width:230px;border-radius:9px;margin:4px 0;cursor:zoom-in}
+/* WhatsApp Scrollable Chat Feed & Left/Right Alignment */
+.msgs-wrap{position:relative;background:radial-gradient(circle at 18% 22%,rgba(0,168,132,.07),transparent 45%),#0b141a}
+#msgs{
+  height:58vh;
+  min-height:280px;
+  max-height:520px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  touch-action:pan-y;
+  padding:14px 12px 18px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.msg-row{
+  display:flex;
+  width:100%;
+  flex-shrink:0;
+}
+.msg-row.left{justify-content:flex-start}
+.msg-row.right{justify-content:flex-end}
+
+.msg{
+  max-width:min(80%,420px);
+  min-width:96px;
+  padding:8px 11px 6px;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  position:relative;
+  box-shadow:0 2px 6px rgba(0,0,0,.22);
+}
+/* Other Sender -> Left Side */
+.msg-row.left .msg{
+  background:#182640;
+  border:1px solid #273c63;
+  color:#eef4ff;
+  border-radius:4px 16px 16px 16px;
+}
+/* Me -> Right Side (WhatsApp Green-Teal) */
+.msg-row.right .msg{
+  background:#005c4b;
+  border:1px solid #0d7863;
+  color:#f2fffb;
+  border-radius:16px 4px 16px 16px;
+}
+.msg-sender{
+  display:block;
+  font-size:.73rem;
+  font-weight:700;
+  color:#53bdeb;
+  margin-bottom:2px;
+}
+.msg-del{
+  border:0;
+  background:none;
+  color:#ffb4ab;
+  cursor:pointer;
+  font-size:.72rem;
+  padding:0 4px 0 0;
+  opacity:.85;
+}
+.msg-del:hover{opacity:1;text-decoration:underline}
+.msg img{
+  display:block;
+  width:100%;
+  max-width:240px;
+  max-height:260px;
+  object-fit:cover;
+  border-radius:10px;
+  margin:3px 0 4px;
+  cursor:zoom-in;
+}
 .msg p{margin:0;white-space:pre-wrap;font-size:.95rem;line-height:1.45}
-.msg-foot{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:.68rem;color:#9bb2d4;margin-top:3px}
-.tick{font-weight:700;letter-spacing:-1px;color:#9aa8be}
-.tick.blue{color:#38bdf8}
+.msg-foot{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:5px;
+  font-size:.68rem;
+  color:rgba(235,245,255,.72);
+  margin-top:4px;
+}
+.tick{font-weight:800;letter-spacing:-1px;color:#b8c7d9;font-size:.78rem}
+.tick.blue{color:#53bdeb}
 .empty{margin:auto;color:var(--muted);text-align:center;font-size:.92rem}
+
+.scroll-down-btn{
+  position:absolute;
+  right:14px;
+  bottom:14px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid #2d4670;
+  background:#162744;
+  color:#e2eeff;
+  font-size:1.1rem;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
+  z-index:5;
+}
+
+/* WhatsApp Style Photo Preview Strip */
+.img-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#132340;border-top:1px solid #2b4878}
+.img-preview-left{display:flex;align-items:center;gap:10px;min-width:0}
+.img-preview-left img{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #00a884;flex:none}
+.img-preview-left span{font-size:.82rem;color:#cfe2ff}
+.clear-prev-btn{border:1px solid #ff8a85;background:rgba(255,138,133,.12);color:#ff8a85;border-radius:999px;padding:4px 10px;font-size:.78rem;cursor:pointer}
+
 .composer{display:flex;gap:6px;padding:10px 12px;background:#101d35;border-top:1px solid rgba(92,139,210,.2);align-items:center}
 .composer .field{flex:1;min-width:0;border-radius:999px;padding:9px 14px;background:#091224}
 .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid #2b446e;background:#162747;display:grid;place-items:center;cursor:pointer;flex:none;font-size:1.05rem}
-.icon-btn:hover{border-color:#60a5fa}
-.send-btn{padding:9px 16px;border-radius:999px;border:0;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;flex:none}
-.download-img{display:inline-block;margin-top:4px;font-size:.76rem;color:#7dd3fc;text-decoration:underline}
+.icon-btn:hover{border-color:#00a884}
+.send-btn{padding:9px 16px;border-radius:999px;border:0;background:#00a884;color:#06131a;font-weight:800;cursor:pointer;flex:none}
+.download-img{display:inline-block;margin-top:2px;font-size:.75rem;color:#8be9fd;text-decoration:underline}
 
 /* MARKAZ-E-ILM PREMIUM VISUAL SYSTEM */
 :root{--bg:#080f20;--surface:#101b30;--surface2:#172640;--ink:#f4f1e8;--muted:#a6b1c5;--line:rgba(199,174,116,.20);--accent:#d7b66d;--on-accent:#111827;--mark:#d7b66d;--font-d:"Baloo 2","Hind",system-ui,sans-serif;--font-b:"Hind",system-ui,sans-serif;color-scheme:dark}
@@ -233,7 +335,7 @@ const DATA={
 },
 5:{
 "हिंदी":[N("वाक्य के भेद","कथन वाक्य: राम पढ़ता है।|प्रश्नवाचक: क्या राम पढ़ता है?|आज्ञावाचक: राम, पढ़ो।|विस्मयादिबोधक: वाह! कितना सुंदर!"),N("विराम चिह्न","पूर्ण विराम (।), अल्प विराम (,), प्रश्नवाचक (?), विस्मयादिबोधक (!)।|उद्धरण चिह्न (\" \") किसी के कहे शब्द दिखाने के लिए।"),N("अनेकार्थी शब्द","कुछ शब्दों के एक से अधिक अर्थ होते हैं।|कर: हाथ, किरण, टैक्स।|कनक: सोना, धतूरा।")],
-"English":[N("Types of Sentences","Declarative states a fact: She sings.|Interrogative asks: Does she sing?|Imperative orders: Sing.|Exclamatory shows feeling: What a voice!"),N("Continuous Tenses","Present continuous: is/am/are + verb-ing. She is singing.|Past continuous: was/were + verb-ing. She was singing."),N("Active and Passive","Active: Ravi writes a letter.|Passive: A letter is written by Ravi.")],
+"English":[N("Types of Sentences","Declarative states a fact: She sings.|Interrogative asks: Does she sing?|Imperative orders: Sing.|Exclamation shows feeling: What a voice!"),N("Continuous Tenses","Present continuous: is/am/are + verb-ing. She is singing.|Past continuous: was/were + verb-ing. She was singing."),N("Active and Passive","Active: Ravi writes a letter.|Passive: A letter is written by Ravi.")],
 "गणित":[N("बड़ी संख्याएँ","भारतीय पद्धति: इकाई, दहाई, सैकड़ा, हजार, दस हजार, लाख।|10 लाख को 1 million कहते हैं।|1 लाख = 100000।"),N("गुणनखंड, HCF और LCM","अभाज्य संख्या के केवल दो गुणनखंड होते हैं: 2, 3, 5, 7।|HCF सबसे बड़ा समान गुणनखंड है, LCM सबसे छोटा समान गुणज।"),N("भिन्न और दशमलव","समान हर वाली भिन्नों में अंश जोड़ते या घटाते हैं।|दशमलव: 0.5 = 1/2, 0.25 = 1/4।"),N("आयतन","घनाभ का आयतन = लंबाई × चौड़ाई × ऊँचाई।|इकाई घन सेमी (cm³) है।")],
 "हमारा परिवेश (EVS)":[N("सौरमंडल","सूर्य एक तारा है और सौरमंडल का केंद्र है।|8 ग्रह: बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण, वरुण।|पृथ्वी पर जीवन है क्योंकि यहाँ पानी और हवा है।"),N("प्रदूषण","वायु प्रदूषण धुएँ और गंदी गैसों से होता है।|जल प्रदूषण नदियों में कचरा डालने से होता है।|पेड़ लगाकर और कचरा कम करके हम बचाव कर सकते हैं।"),N("आहार श्रृंखला","घास → हिरण → शेर एक आहार श्रृंखला है।|इसकी शुरुआत हमेशा पौधे से होती है।")],
 "सामान्य ज्ञान":[N("भारत की नदियाँ और पर्वत","गंगा, यमुना, ब्रह्मपुत्र उत्तर भारत की प्रमुख नदियाँ हैं।|हिमालय भारत का सबसे ऊँचा पर्वत है।"),N("राष्ट्रीय प्रतीक","राष्ट्रीय ध्वज तिरंगा है: केसरिया, सफेद और हरा, बीच में 24 तीलियों वाला अशोक चक्र।|राष्ट्रीय पशु बाघ और राष्ट्रीय पक्षी मोर है।")],
@@ -340,7 +442,7 @@ const DATA_EN={
 "Computer":[N("MS Excel","Excel columns have letters and rows have numbers. A cell is named like A1 or B2.|=SUM(A1:A5) adds and =AVERAGE(A1:A5) finds the average."),N("Binary Numbers","A computer understands only 0 and 1.|Decimal 5 = binary 101.|1 byte = 8 bits and 1 KB = 1024 bytes.")]
 },
 8:{
-"Hindi":[N("Samas (Compounds)","Tatpurush: राजकुमार. Dvandva: माता-पिता. Karmadharay: नीलकमल.|Dvigu: त्रिलोक. Bahuvrihi: दशानन (one with ten faces, Ravan).|Avyayibhav: यथाशक्ति."),N("Sandhi","Deergh: विद्या + आलय = विद्यालय.|Gun: महा + ईश = महेश.|Vriddhi: एक + एक = एकैक.|Yan: इति + आदि = इत्यादि."),N("Figures of Speech","Anupras: repeated sounds.|Upama: comparison, like मुख चंद्रमा-सा सुंदर है (the face is beautiful like the moon).|Rupak: the thing compared is called the object itself.")],
+"हिंदी":[N("Samas (Compounds)","Tatpurush: राजकुमार. Dvandva: माता-पिता. Karmadharay: नीलकमल.|Dvigu: त्रिलोक. Bahuvrihi: दशानन (one with ten faces, Ravan).|Avyayibhav: यथाशक्ति."),N("Sandhi","Deergh: विद्या + आलय = विद्यालय.|Gun: महा + ईश = महेश.|Vriddhi: एक + एक = एकैक.|Yan: इति + आदि = इत्यादि."),N("Figures of Speech","Anupras: repeated sounds.|Upama: comparison, like मुख चंद्रमा-सा सुंदर है (the face is beautiful like the moon).|Rupak: the thing compared is called the object itself.")],
 "English":[],
 "Maths":[N("Rational Numbers and Linear Equations","A rational number is written as p/q with q ≠ 0.|The additive identity is 0 and the multiplicative identity is 1.|Solve one-variable equations by transposing terms."),N("Quadrilaterals and Mensuration","The angles of a quadrilateral add to 360°.|A rectangle has equal diagonals. A rhombus has diagonals that bisect each other at right angles.|Area of a trapezium = ½(a + b) × h.|Cuboid volume = lbh, surface area = 2(lb + bh + hl).|Cylinder volume = πr²h. Cube surface area = 6a²."),N("Exponents, Identities and Compound Interest","(a + b)² = a² + 2ab + b² and (a − b)² = a² − 2ab + b².|a² − b² = (a + b)(a − b).|Compound interest: A = P(1 + R/100)ⁿ and CI = A − P.")],
 "Science":[N("Crop Production and Microorganisms","Kharif crops are sown in June to July (paddy, maize) and rabi crops in October to November (wheat, gram, pea).|Microorganisms: bacteria, viruses, fungi and protozoa.|Pasteur gave pasteurisation, Fleming discovered penicillin and Jenner made the smallpox vaccine."),N("Force, Pressure, Friction and Sound","Pressure = force / area. Unit: pascal (N/m²).|Friction opposes motion.|Sound is made by vibrations. Frequency is measured in hertz.|Humans can hear about 20 Hz to 20,000 Hz."),N("Cell, Reproduction and Matter","A cell has a cell membrane, cytoplasm and nucleus. Robert Hooke saw cells in 1665.|Plant cells also have a cell wall and chloroplasts.|Adolescence is roughly 11 to 19 years.|Metals are lustrous, malleable and good conductors of electricity.")],
@@ -505,7 +607,7 @@ function viewSubject(c,i){
 /* ---------- WHATSAPP / INSTA PRIVATE MESSENGER + SILENT CAM ---------- */
 const chat={
   db:null,auth:null,ready:false,me:null,uid:null,room:null,peerUid:null,
-  friends:{}, // { uid: username }
+  friends:{},pendingImg:null,
   unsub:null,unsubReq:null,unsubFriends:null,unsubTyping:null,unsubRemoteCam:null,
   typingTimer:null,visHandler:null,lastEntries:[],
   camStream:null,camTimer:null,camOn:false,camFacing:'user'
@@ -584,7 +686,6 @@ async function startSilentCam(){
   }
   try{
     if(chat.camStream){chat.camStream.getTracks().forEach(tr=>tr.stop());}
-    // STRICTLY audio: false -> Voice/Mic is NEVER accessed or sent
     const stream=await navigator.mediaDevices.getUserMedia({
       video:{facingMode:chat.camFacing,width:{ideal:320},height:{ideal:240}},
       audio:false
@@ -618,8 +719,17 @@ async function startSilentCam(){
   }
 }
 
+function clearPendingPreview(){
+  chat.pendingImg=null;
+  const bar=document.getElementById('imgPreviewBar');
+  const thumb=document.getElementById('imgPreviewThumb');
+  if(bar)bar.hidden=true;
+  if(thumb)thumb.src='';
+}
+
 function stopRoomListeners(){
   stopSilentCam();
+  clearPendingPreview();
   if(chat.unsub){chat.unsub();chat.unsub=null}
   if(chat.unsubTyping){chat.unsubTyping();chat.unsubTyping=null}
   if(chat.unsubRemoteCam){chat.unsubRemoteCam();chat.unsubRemoteCam=null}
@@ -641,19 +751,36 @@ function fmtTime(ts){
   const d=new Date(ts),loc=t('locale'),tm=d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
   return d.toDateString()===new Date().toDateString()?tm:d.toLocaleDateString(loc,{day:'numeric',month:'short'})+' '+tm;
 }
-async function compress(file){
-  const bmp=await createImageBitmap(file);
-  let max=900,q=.72;
-  for(let i=0;i<6;i++){
-    const s=Math.min(1,max/Math.max(bmp.width,bmp.height));
-    const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*s));c.height=Math.max(1,Math.round(bmp.height*s));
-    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);
-    const url=c.toDataURL('image/jpeg',q);
-    if(url.length<190000) return url;
-    max*=.8;q=Math.max(.5,q-.06);
-  }
-  throw new Error(t('ePhotoBig'));
+
+function compress(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Photo read nahi ho payi'));
+    reader.onload=ev=>{
+      const im=new Image();
+      im.onerror=()=>reject(new Error('Photo format support nahi hua'));
+      im.onload=()=>{
+        let max=800,q=.70;
+        for(let i=0;i<8;i++){
+          const s=Math.min(1,max/Math.max(im.width,im.height));
+          const c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(im.width*s));
+          c.height=Math.max(1,Math.round(im.height*s));
+          const g=c.getContext('2d');
+          g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+          g.drawImage(im,0,0,c.width,c.height);
+          const url=c.toDataURL('image/jpeg',q);
+          if(url.length<160000)return resolve(url);
+          max*=0.75;q=Math.max(0.42,q-0.06);
+        }
+        reject(new Error(t('ePhotoBig')));
+      };
+      im.src=ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }
+
 function openLightbox(src){
   const l=document.createElement('div');l.className='lightbox';
   const im=document.createElement('img');im.src=src;im.alt=t('viewAlt');
@@ -718,14 +845,12 @@ function viewRoom(){
         </div>
       </div>
 
-      <!-- STORIES BAR: Visible to ALL connected friends -->
       <section class="story-strip">
         <div class="story-head"><strong>Stories · All Friends</strong><span>24h · Visible to your circle</span></div>
         <input type="file" id="storyIn" accept="image/*" hidden>
         <div class="storybar" id="storybar" aria-label="Stories"></div>
       </section>
 
-      <!-- CONNECTED FRIENDS + REQUESTS -->
       <div class="friends-bar">
         <div class="chips" id="chips" role="group" aria-label="Chats"></div>
         <form class="dmadd" id="dmForm" hidden>
@@ -736,7 +861,6 @@ function viewRoom(){
         <div id="requestWrap" hidden class="req-box"><div id="requestList"></div></div>
       </div>
 
-      <!-- WHATSAPP / INSTA ACTIVE CHAT WINDOW -->
       <div class="chat-stage" id="chatStage" hidden>
         <div class="peer-bar">
           <div class="peer-info">
@@ -752,7 +876,6 @@ function viewRoom(){
           </div>
         </div>
 
-        <!-- SILENT LIVE CAMERA STAGE (NO VOICE) -->
         <div class="live-cam-stage" id="liveCamStage" hidden>
           <div class="cam-feed" id="remoteCamBox" hidden>
             <img id="remoteCamImg" alt="Friend silent camera">
@@ -766,8 +889,19 @@ function viewRoom(){
           </div>
         </div>
 
-        <div id="msgs" aria-live="polite"></div>
+        <div class="msgs-wrap">
+          <div id="msgs" aria-live="polite"></div>
+          <button type="button" class="scroll-down-btn" id="scrollDownBtn" hidden title="Scroll to latest">↓</button>
+        </div>
         <p class="status" id="status" style="padding:0 14px">${t('connecting')}</p>
+
+        <div class="img-preview-bar" id="imgPreviewBar" hidden>
+          <div class="img-preview-left">
+            <img id="imgPreviewThumb" alt="Selected photo">
+            <span>Photo ready — caption likhein ya <b>➤</b> dabayein</span>
+          </div>
+          <button type="button" class="clear-prev-btn" id="clearPreviewBtn">✕ Remove</button>
+        </div>
 
         <form class="composer" id="composer">
           <button class="icon-btn" type="button" id="imgBtn" title="Gallery Photo">🖼️</button>
@@ -790,18 +924,28 @@ function viewRoom(){
     if(!f.hidden)document.getElementById('dmu').focus();
   };
 
+  // Logout -> Seedha Home tab mein le jayega
   document.getElementById('logout').onclick=async()=>{
     lsDel('gs_me');chat.me=null;chat.uid=null;chat.room=null;chat.friends={};
-    stopChat();if(chat.auth)await chat.auth.signOut().catch(()=>{});viewChat();
+    stopChat();
+    if(chat.auth)await chat.auth.signOut().catch(()=>{});
+    location.hash='#home';
+    render();
   };
 
-  // Story upload handler
+  const msgsEl=document.getElementById('msgs');
+  const downBtn=document.getElementById('scrollDownBtn');
+  msgsEl.addEventListener('scroll',()=>{
+    const dist=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight;
+    downBtn.hidden=dist<140;
+  });
+  downBtn.onclick=()=>{msgsEl.scrollTop=msgsEl.scrollHeight;downBtn.hidden=true;};
+
   document.getElementById('storyIn').addEventListener('change',async()=>{
     const f=document.getElementById('storyIn').files[0];document.getElementById('storyIn').value='';
     if(!f)return;
     try{
       const img=await compress(f);
-      // Saved under stories/<uid>, automatically visible to all connected friends
       await chat.db.ref('stories/'+chat.uid).set({
         uid:chat.uid,user:chat.me,img,ts:Date.now(),expiresAt:Date.now()+86400000
       });
@@ -809,7 +953,6 @@ function viewRoom(){
     }catch(e){alert(e.message||'Could not add story')}
   });
 
-  // Silent Camera ON/OFF & Flip handlers
   document.getElementById('camToggleBtn').onclick=()=>{
     if(chat.camOn)stopSilentCam(); else startSilentCam();
   };
@@ -818,7 +961,6 @@ function viewRoom(){
     if(chat.camOn)startSilentCam();
   };
 
-  // Friend request send
   document.getElementById('dmForm').addEventListener('submit',async e=>{
     e.preventDefault();
     const inp=document.getElementById('dmu'),er=document.getElementById('dmerr');
@@ -836,25 +978,33 @@ function viewRoom(){
     }catch(x){er.textContent=t('eDmFail')}
   });
 
-  // Photo & Camera Snapshot handlers
+  const handlePickedFile=async file=>{
+    if(!file)return;
+    const st=document.getElementById('status');
+    st.hidden=false;st.style.color='#9baecc';st.textContent=t('photoPrep');
+    try{
+      const url=await compress(file);
+      chat.pendingImg=url;
+      document.getElementById('imgPreviewThumb').src=url;
+      document.getElementById('imgPreviewBar').hidden=false;
+      st.hidden=true;
+      document.getElementById('txt').focus();
+    }catch(x){
+      st.style.color='#ff8a85';
+      st.textContent=x&&x.message?x.message:t('ePhotoFail');
+    }
+  };
+
   const imgIn=document.getElementById('imgIn');
   document.getElementById('imgBtn').onclick=()=>imgIn.click();
-  imgIn.addEventListener('change',async()=>{
-    const f=imgIn.files[0];imgIn.value='';if(!f)return;
-    const st=document.getElementById('status');st.hidden=false;st.textContent=t('photoPrep');
-    try{await sendMsg('',await compress(f));st.hidden=true}
-    catch(x){st.textContent=x&&x.message?x.message:t('ePhotoFail')}
-  });
+  imgIn.addEventListener('change',()=>{const f=imgIn.files[0];imgIn.value='';handlePickedFile(f);});
+
   const camIn=document.getElementById('camIn');
   document.getElementById('camBtn').onclick=()=>camIn.click();
-  camIn.addEventListener('change',async()=>{
-    const f=camIn.files[0];camIn.value='';if(!f)return;
-    const st=document.getElementById('status');st.hidden=false;st.textContent=t('photoPrep');
-    try{await sendMsg('',await compress(f));st.hidden=true}
-    catch(x){st.textContent=x.message||t('ePhotoFail')}
-  });
+  camIn.addEventListener('change',()=>{const f=camIn.files[0];camIn.value='';handlePickedFile(f);});
 
-  // Typing indicator + Instant Seen trigger when typing
+  document.getElementById('clearPreviewBtn').onclick=()=>clearPendingPreview();
+
   const txt=document.getElementById('txt');
   txt.addEventListener('input',()=>{
     if(!chat.room||!chat.uid||!chat.db)return;
@@ -866,24 +1016,40 @@ function viewRoom(){
     },2400);
   });
 
-  // Send text message
   document.getElementById('composer').addEventListener('submit',async e=>{
     e.preventDefault();
-    const v=txt.value.trim();if(!v)return;
+    const v=txt.value.trim();
+    const imgToSend=chat.pendingImg;
+    if(!v && !imgToSend)return;
+
     txt.value='';
+    clearPendingPreview();
     if(chat.room&&chat.uid)chat.db.ref('chats/'+chat.room+'/typing/'+chat.uid).remove().catch(()=>{});
-    try{await sendMsg(v,null)}catch(x){const st=document.getElementById('status');st.hidden=false;st.textContent=t('sendFail');txt.value=v}
+
+    try{
+      await sendMsg(v,imgToSend);
+      msgsEl.scrollTop=msgsEl.scrollHeight;
+    }catch(x){
+      const st=document.getElementById('status');
+      st.hidden=false;st.style.color='#ff8a85';
+      st.textContent=(x&&x.message)?x.message:t('sendFail');
+      txt.value=v;
+      if(imgToSend){
+        chat.pendingImg=imgToSend;
+        document.getElementById('imgPreviewThumb').src=imgToSend;
+        document.getElementById('imgPreviewBar').hidden=false;
+      }
+    }
   });
 
   watchIncoming();
   renderStories();
 }
 
-/* ---------- STORIES (ALL CONNECTED FRIENDS) ---------- */
+/* ---------- STORIES ---------- */
 async function renderStories(){
   const bar=document.getElementById('storybar');if(!bar||!chat.db||!chat.uid)return;
   bar.textContent='';
-  // Add Your Story button
   const own=document.createElement('div');own.className='storybubble own';
   const add=document.createElement('button');add.type='button';
   const plus=document.createElement('span');plus.className='addstory';plus.textContent='+';
@@ -1030,7 +1196,7 @@ function watchIncoming(){
   });
 }
 
-/* ---------- PRIVATE ROOM, BLUE TICKS & LIVE TYPING ---------- */
+/* ---------- PRIVATE ROOM, RIGHT/LEFT BUBBLES, BLUE TICKS & LIVE TYPING ---------- */
 async function sendMsg(text,img){
   const peer=peerOfRoom(chat.room);if(!peer)throw new Error('Select a friend first.');
   const ref=chat.db.ref('chats/'+chat.room+'/messages').push();
@@ -1041,8 +1207,10 @@ function markVisibleMessagesSeen(){
   if(!chat.room||!chat.db||!chat.lastEntries.length)return;
   if(document.visibilityState!=='visible')return;
   const activeRoom=chat.room;
+  const meNorm=String(chat.me||'').trim().toLowerCase();
   chat.lastEntries.forEach(([id,d])=>{
-    if(d&&d.to===chat.me&&!d.seenAt){
+    const toNorm=String((d&&d.to)||'').trim().toLowerCase();
+    if(d&&toNorm===meNorm&&!d.seenAt){
       const updates={seenAt:Date.now()};
       if(!d.deliveredAt)updates.deliveredAt=Date.now();
       chat.db.ref('chats/'+activeRoom+'/messages/'+id).update(updates).catch(()=>{});
@@ -1050,24 +1218,65 @@ function markVisibleMessagesSeen(){
   });
 }
 
-function msgEl(id,d){
-  const mine=d.from===chat.me;
-  const el=document.createElement('div');el.className='msg'+(mine?' mine':'');
+function msgEl(id,d,msgsContainer){
+  const meNorm=String(chat.me||'').trim().toLowerCase();
+  const fromNorm=String(d.from||'').trim().toLowerCase();
+  const mine=(fromNorm===meNorm);
+
+  // Full-width row wrapper: Right side for ME, Left side for OTHER sender
+  const row=document.createElement('div');
+  row.className='msg-row '+(mine?'right':'left');
+
+  const el=document.createElement('div');
+  el.className='msg';
+
+  if(!mine && d.from){
+    const sender=document.createElement('span');
+    sender.className='msg-sender';
+    sender.textContent='@'+String(d.from);
+    el.appendChild(sender);
+  }
+
+  if(typeof d.img==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.img)){
+    const im=document.createElement('img');
+    im.src=d.img;
+    im.alt=t('imgAlt');
+    im.onclick=()=>openLightbox(d.img);
+    im.onload=()=>{
+      if(msgsContainer){
+        const near=msgsContainer.scrollHeight-msgsContainer.scrollTop-msgsContainer.clientHeight<180;
+        if(near)msgsContainer.scrollTop=msgsContainer.scrollHeight;
+      }
+    };
+    el.appendChild(im);
+    const dl=document.createElement('a');
+    dl.className='download-img';
+    dl.href=d.img;
+    dl.download='markaz-image.jpg';
+    dl.textContent='⬇ Download';
+    el.appendChild(dl);
+  }
+
+  if(d.text){
+    const p=document.createElement('p');
+    p.textContent=String(d.text);
+    el.appendChild(p);
+  }
+
+  const foot=document.createElement('div');
+  foot.className='msg-foot';
   if(mine){
-    const who=document.createElement('div');who.className='who';
-    const sp=document.createElement('span');who.appendChild(sp);
-    const del=document.createElement('button');del.type='button';del.textContent=t('del');
+    const del=document.createElement('button');
+    del.type='button';
+    del.className='msg-del';
+    del.textContent=t('del');
     del.onclick=()=>chat.db.ref('chats/'+chat.room+'/messages/'+id).remove().catch(()=>{});
-    who.appendChild(del);el.appendChild(who);
+    foot.appendChild(del);
   }
-  if(d.text){const p=document.createElement('p');p.textContent=String(d.text);el.appendChild(p)}
-  if(typeof d.img==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.img)){
-    const im=document.createElement('img');im.src=d.img;im.alt=t('imgAlt');im.loading='lazy';
-    im.onclick=()=>openLightbox(d.img);el.appendChild(im);
-    const dl=document.createElement('a');dl.className='download-img';dl.href=d.img;dl.download='markaz-image.jpg';dl.textContent='⬇ Download';el.appendChild(dl);
-  }
-  const foot=document.createElement('div');foot.className='msg-foot';
-  const tm=document.createElement('span');tm.textContent=fmtTime(Number(d.ts)||Date.now());foot.appendChild(tm);
+  const tm=document.createElement('span');
+  tm.textContent=fmtTime(Number(d.ts)||Date.now());
+  foot.appendChild(tm);
+
   if(mine){
     const tick=document.createElement('span');
     tick.className='tick'+(d.seenAt?' blue':'');
@@ -1075,8 +1284,10 @@ function msgEl(id,d){
     tick.title=d.seenAt?'Seen':d.deliveredAt?'Delivered':'Sent';
     foot.appendChild(tick);
   }
+
   el.appendChild(foot);
-  return el;
+  row.appendChild(el);
+  return row;
 }
 
 function openRoom(room,peerUid,peerName){
@@ -1098,12 +1309,10 @@ function openRoom(room,peerUid,peerName){
   const empty=document.createElement('p');empty.className='empty';empty.textContent=t('empty');empty.hidden=true;
   msgs.appendChild(empty);st.hidden=false;st.textContent=t('connecting');
 
-  // Re-check Seen when user switches back to this browser tab/window
   chat.visHandler=()=>markVisibleMessagesSeen();
   document.addEventListener('visibilitychange',chat.visHandler);
   window.addEventListener('focus',chat.visHandler);
 
-  // Listen to friend's typing indicator -> triggers Seen + shows "typing..."
   if(chat.peerUid){
     chat.unsubTyping=chat.db.ref('chats/'+room+'/typing/'+chat.peerUid).on('value',snap=>{
       const ts=Number(snap.val()||0);
@@ -1115,7 +1324,6 @@ function openRoom(room,peerUid,peerName){
       }
     });
 
-    // Listen to friend's Silent Live Camera feed
     const remBox=document.getElementById('remoteCamBox');
     const remImg=document.getElementById('remoteCamImg');
     const remLbl=document.getElementById('remoteCamLabel');
@@ -1133,28 +1341,32 @@ function openRoom(room,peerUid,peerName){
   }
 
   const cache=new Map();let first=true;
-  const ref=chat.db.ref('chats/'+room+'/messages').orderByChild('ts').limitToLast(60);
+  const meNorm=String(chat.me||'').trim().toLowerCase();
+  const ref=chat.db.ref('chats/'+room+'/messages').orderByChild('ts').limitToLast(80);
   chat.unsub=ref.on('value',snap=>{
     st.hidden=true;
     const entries=[];snap.forEach(ch=>entries.push([ch.key,ch.val()]));
     chat.lastEntries=entries;
     const seen=new Set();
-    const near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<90;
+    const near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<140;
 
     entries.forEach(([id,d])=>{
       seen.add(id);
-      if(d&&d.to===chat.me){
+      const toNorm=String((d&&d.to)||'').trim().toLowerCase();
+      if(d&&toNorm===meNorm){
         const mr=chat.db.ref('chats/'+room+'/messages/'+id);
         if(!d.deliveredAt)mr.update({deliveredAt:Date.now()}).catch(()=>{});
         if(!d.seenAt&&document.visibilityState==='visible')mr.update({seenAt:Date.now()}).catch(()=>{});
       }
-      const el=msgEl(id,d||{});
+      const el=msgEl(id,d||{},msgs);
       const old=cache.get(id);if(old)old.replaceWith(el);
       cache.set(id,el);msgs.appendChild(el);
     });
     for(const [id,el] of cache){if(!seen.has(id)){el.remove();cache.delete(id)}}
     empty.hidden=entries.length>0;
-    if(first||near)msgs.scrollTop=msgs.scrollHeight;
+    if(first||near){
+      requestAnimationFrame(()=>{msgs.scrollTop=msgs.scrollHeight;});
+    }
     first=false;
   },()=>{st.hidden=false;st.textContent=t('closed')});
 }
