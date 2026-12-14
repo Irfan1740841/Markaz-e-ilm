@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Markaz-e-Ilm | ज्ञान का केंद्र</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#080f20;--surface:#101b30;--surface2:#172640;--ink:#f4f1e8;--muted:#a6b1c5;
+  --line:rgba(199,174,116,.20);--accent:#d7b66d;--on-accent:#111827;--mark:#d7b66d;
+  --bad:#FF8A85;--good:#6FD8A4;
+  --font-d:"Baloo 2","Hind",system-ui,sans-serif;--font-b:"Hind",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  background:radial-gradient(ellipse at 85% 0%,rgba(177,139,65,.10),transparent 35%),var(--bg);
+  color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.65;
+  letter-spacing:.005em;margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:21;background:rgba(6,13,27,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(92,139,210,.2)}
+.top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:82px;flex-wrap:nowrap;padding-block:10px}
+.logo{font-family:var(--font-b);font-weight:800;font-size:1.35rem;letter-spacing:0;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;text-align:center}
+.brandmark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#e5c77f,#9e7734);color:#79aaff;filter:drop-shadow(0 0 12px rgba(72,137,255,.28));flex:none}
+.brandmark svg{width:31px;height:31px}
+.brandtext{display:flex;flex-direction:column;line-height:1.2;align-items:center}
+.brandtext strong{font-family:var(--font-d);font-size:1.18rem;font-weight:800;color:#edf4ff;letter-spacing:.045em}
+.brandtext small{font-size:.65rem;color:#8fa8cc;letter-spacing:.08em;margin-top:4px}
+nav{display:flex;gap:8px;z-index:2}
+nav a{padding:9px 16px;border-radius:999px;font-weight:600;font-size:.92rem;border:1px solid transparent;transition:.2s;color:#9eb3d4}
+nav a:hover{border-color:var(--line);background:var(--surface)}
+nav a[aria-current="page"]{background:rgba(76,141,255,.16);color:#cfe0ff;border-color:rgba(76,141,255,.24)}
+.lang{display:flex;gap:4px;z-index:2;margin-left:auto}
+.lang button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:.85rem}
+.lang button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+main{padding-block:30px 64px}
+.crumbs{font-size:.9rem;color:var(--muted);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs a{text-decoration:underline;text-underline-offset:3px}
+h1,h2,h3{font-family:var(--font-d);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,6vw,2.9rem);font-weight:800}
+h2{font-size:1.35rem;font-weight:800}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%)}
+.lead{color:var(--muted);max-width:56ch;margin:10px 0 0}
+
+/* Study Home & Notes */
+.hero-premium{position:relative;overflow:hidden;min-height:350px;padding:clamp(26px,5vw,56px);border:1px solid rgba(215,182,109,.28);border-radius:30px;background:radial-gradient(circle at 82% 20%,rgba(56,116,219,.22),transparent 35%),linear-gradient(125deg,#050B17 0%,#0B1830 58%,#10264A 100%);box-shadow:0 24px 70px rgba(0,0,0,.23);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);align-items:center;gap:20px}
+.hero-copy{position:relative;z-index:2}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(215,182,109,.32);background:rgba(215,182,109,.08);border-radius:999px;padding:7px 13px;color:#dfc27c;font-size:.7rem;font-weight:700;letter-spacing:.14em}
+.pulse-dot{width:6px;height:6px;background:#d7b66d;border-radius:50%;box-shadow:0 0 0 4px rgba(215,182,109,.12)}
+.hero-premium h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin-top:20px;max-width:15ch;color:#f6f2e8}
+.hero-accent{display:block;color:#d7b66d;font-size:.76em;margin-top:8px}
+.hero-premium .lead{color:#b8c3d5;max-width:48ch;margin-top:16px;font-size:1rem}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:25px}
+.hero-cta{display:inline-flex;align-items:center;gap:18px;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,#e2c783,#b18b47);color:#101827;font-weight:800;box-shadow:0 8px 24px rgba(215,182,109,.2)}
+.hero-note{color:#aab5c8;font-size:.78rem}
+.hero-art{height:260px;position:relative;display:grid;place-items:center}
+.art-glow{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(215,182,109,.24),transparent 70%);filter:blur(6px)}
+.art-orbit{position:absolute;border:1px solid rgba(215,182,109,.22);border-radius:50%;transform:rotate(-28deg)}
+.orbit-one{width:250px;height:130px}
+.orbit-two{width:210px;height:190px;transform:rotate(42deg)}
+.book-stack{position:relative;width:145px;height:170px;transform:rotate(-8deg);filter:drop-shadow(0 18px 16px rgba(0,0,0,.3))}
+.book{position:absolute;inset:0;border-radius:10px 15px 15px 10px;border:1px solid rgba(255,255,255,.18)}
+.book-back{transform:translate(17px,10px) rotate(8deg);background:#8b6b36}
+.book-mid{transform:translate(8px,5px) rotate(3deg);background:#203b56}
+.book-front{background:linear-gradient(145deg,#18283d,#0c1729);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d7b66d;border:2px solid #c6a55f}
+.book-emblem{font-size:1.2rem}
+.book-front strong{font-size:2.3rem;font-family:serif;margin:4px 0}
+.book-front small{font-size:.55rem;letter-spacing:.2em}
+.art-spark{position:absolute;color:#dfc27c;font-size:1.8rem}
+.spark-a{top:24px;right:35px}
+.spark-b{bottom:20px;left:25px}
+.art-label{position:absolute;right:0;bottom:10px;color:#aeb9cb;font-size:.55rem;letter-spacing:.16em;line-height:1.7;text-align:right}
+.hero-bottom{grid-column:1/-1;display:flex;gap:clamp(18px,5vw,56px);border-top:1px solid rgba(215,182,109,.18);padding-top:18px;margin-top:8px}
+.hero-bottom div{display:flex;align-items:baseline;gap:8px}
+.hero-bottom strong{font-family:var(--font-d);color:#dfc27c;font-size:1.15rem}
+.hero-bottom span{color:#aeb9cb;font-size:.78rem}
+.section-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:46px 0 10px}
+.eyebrow{display:block;color:#c9a75f;font-size:.67rem;letter-spacing:.16em;font-weight:800}
+.section-intro h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:5px}
+.section-intro p{color:var(--muted);max-width:40ch;margin:0;font-size:.9rem}
+.stage{margin-top:24px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(54,112,205,.12),transparent),var(--surface)}
+.stage-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.stage-heading h2{font-size:1.55rem;margin-top:3px}
+.stage-heading small{font-size:.8rem;color:var(--muted);text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:3px;padding:16px 15px 17px;border-radius:16px;border:1px solid rgba(215,182,109,.16);background:linear-gradient(145deg,var(--surface2),var(--surface));min-height:112px}
+.tile:hover{border-color:var(--accent)}
+.tile-kicker{font-size:.72rem;color:var(--muted);font-weight:600}
+.tile b{font-family:var(--font-d);font-size:2.5rem;line-height:1.05;color:#d7b66d;font-weight:800}
+.tile span:last-of-type{font-size:.75rem;color:var(--muted)}
+.tile i{position:absolute;right:13px;bottom:13px;font-style:normal;color:#d7b66d;font-size:1rem}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:20px}
+.subj{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);background:var(--surface);border-radius:14px;min-width:0}
+.subj:hover{border-color:var(--accent)}
+.mono{flex:none;width:44px;height:44px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-family:var(--font-d);font-weight:800;font-size:1.3rem}
+.subj div{min-width:0}
+.subj strong{display:block;font-family:var(--font-d);font-size:1.1rem;line-height:1.25}
+.subj span{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+details.note{border:1px solid var(--line);background:var(--surface);border-radius:14px;margin-bottom:10px}
+details.note summary{cursor:pointer;list-style:none;padding:14px 16px;font-family:var(--font-d);font-weight:600;font-size:1.1rem;display:flex;justify-content:space-between;gap:12px}
+details.note summary::-webkit-details-marker{display:none}
+details.note summary::after{content:"+";color:var(--muted);font-size:1.3rem;line-height:1}
+details.note[open] summary::after{content:"\2212"}
+details.note ul{margin:0;padding:0 16px 14px 36px}
+details.note li{margin:4px 0;max-width:68ch}
+.hadith-section{margin:30px 0;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--surface),var(--surface2))}
+.hadith-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.hadith-card{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.hadith-card .arabic{font-size:1.3rem;text-align:right;line-height:1.9;color:var(--accent)}
+.hadith-card p{margin:8px 0}
+.hadith-card small{color:var(--muted)}
+.more{margin-top:32px}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.res a{display:block;padding:12px 14px;border:1px solid var(--line);background:var(--surface);border-radius:15px}
+.res b{display:block;font-family:var(--font-d);font-weight:600}
+.res span{color:var(--muted);font-size:.85rem}
+.foot{margin-top:40px;color:var(--muted);font-size:.85rem}
+
+/* Auth & Panel */
+.panel{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:16px;margin-top:14px}
+.form{display:grid;gap:12px;max-width:380px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:.92rem}
+.field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;max-width:180px}
+.seg [aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.err{color:var(--bad);min-height:1.4em;font-size:.9rem;margin:4px 0 0}
+.status{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:grid;place-items:center;z-index:60;padding:16px}
+.lightbox img{max-width:100%;max-height:82vh;border-radius:12px}
+
+/* WhatsApp / Insta Style Private Messenger */
+.wa-shell{border:1px solid rgba(92,139,210,.26);background:#0b1426;border-radius:22px;overflow:hidden;box-shadow:0 18px 45px rgba(0,0,0,.32)}
+.wa-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:#101d35;border-bottom:1px solid rgba(92,139,210,.2)}
+.wa-me{display:flex;align-items:center;gap:10px}
+.wa-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#00a884,#005c4b);color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem;flex:none;text-transform:uppercase}
+.wa-top-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.btn-sm{padding:5px 11px;font-size:.82rem;border-radius:999px;border:1px solid var(--line);background:#152542;cursor:pointer}
+.btn-sm:hover{border-color:#00a884}
+
+/* Stories Bar */
+.story-strip{padding:12px 14px;background:#0e192e;border-bottom:1px solid rgba(92,139,210,.16)}
+.story-head{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#93abcf;margin-bottom:8px}
+.storybar{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+.storybubble{flex:0 0 72px;text-align:center;font-size:.75rem;color:#c5d6f0}
+.storybubble button{width:62px;height:62px;border-radius:50%;border:2.5px solid #00a884;padding:2.5px;background:#101d35;cursor:pointer;overflow:hidden;display:block;margin:0 auto 4px}
+.storybubble.own button{border-style:dashed;border-color:#7aaaff}
+.storybubble img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.storybubble .addstory{display:grid;place-items:center;font-size:1.7rem;color:#63a4ff;width:100%;height:100%}
+.storybubble span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Story Fullscreen Viewer Modal */
+.story-modal{position:fixed;inset:0;background:rgba(4,8,16,.96);z-index:70;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.story-modal-top{display:flex;justify-content:space-between;align-items:center;color:#fff;max-width:480px;width:100%;margin:0 auto}
+.story-prog{height:3px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;max-width:480px;width:100%;margin:0 auto 10px}
+.story-prog i{display:block;height:100%;width:100%;background:#00a884}
+.story-modal-body{flex:1;display:grid;place-items:center;overflow:hidden;margin:10px 0}
+.story-modal-body img{max-width:100%;max-height:70vh;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.5)}
+.story-modal-foot{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px;align-items:center}
+.story-reacts{display:flex;gap:10px}
+.story-reacts button{font-size:1.35rem;background:#162642;border:1px solid #2e4875;border-radius:999px;padding:6px 14px;cursor:pointer}
+.story-views{font-size:.82rem;color:#9eb6db;text-align:center}
+
+/* Friends Row & Requests */
+.friends-bar{padding:10px 14px;background:#0c1629;border-bottom:1px solid rgba(92,139,210,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #273e63;background:#12203a;border-radius:999px;padding:5px 12px 5px 6px;cursor:pointer;font-size:.88rem}
+.chip .mini-av{width:24px;height:24px;border-radius:50%;background:#26467a;display:grid;place-items:center;font-size:.75rem;font-weight:700;text-transform:uppercase}
+.chip[aria-pressed="true"]{background:#005c4b;border-color:#00a884;color:#fff;font-weight:600}
+.dmadd{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.dmadd .field{max-width:210px;padding:6px 12px;border-radius:999px;font-size:.88rem}
+.req-box{margin-top:8px;padding:8px 10px;border-radius:12px;background:#13223d;font-size:.86rem}
+
+/* Active Chat Box */
+.chat-stage{display:flex;flex-direction:column;background:#0b141a;position:relative}
+.peer-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:#111f38;border-bottom:1px solid rgba(92,139,210,.2)}
+.peer-info{display:flex;align-items:center;gap:10px;min-width:0}
+.peer-meta{display:flex;flex-direction:column;line-height:1.2}
+.peer-meta strong{font-size:.98rem;color:#f0f6ff}
+.peer-sub{font-size:.76rem;color:#8fa8cc}
+.peer-sub.typing{color:#25d366;font-weight:600}
+.cam-controls{display:flex;gap:6px;align-items:center}
+.cam-btn{padding:6px 11px;border-radius:999px;border:1px solid #2c4773;background:#162847;font-size:.8rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.cam-btn.on{background:#dc2626;border-color:#f87171;color:#fff}
+
+/* Silent Live Camera PiP Stage */
+.live-cam-stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:8px 12px;background:#060c17;border-bottom:1px solid #1e3254}
+.cam-feed{position:relative;border-radius:12px;overflow:hidden;background:#0f1b30;border:1px solid #2b446e;aspect-ratio:4/3;max-height:175px;margin:0 auto;width:100%}
+.cam-feed video,.cam-feed img{width:100%;height:100%;object-fit:cover;display:block}
+.cam-tag{position:absolute;left:8px;bottom:6px;background:rgba(0,0,0,.68);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:999px}
+.cam-mute-badge{position:absolute;right:8px;top:6px;background:rgba(16,185,129,.22);border:1px solid rgba(52,211,153,.45);color:#a7f3d0;font-size:.66rem;padding:1px 7px;border-radius:999px}
+
+/* WhatsApp Scrollable Chat Feed & Left/Right Alignment */
+.msgs-wrap{position:relative;background:radial-gradient(circle at 18% 22%,rgba(0,168,132,.07),transparent 45%),#0b141a}
+#msgs{
+  display:block;
+  height:58vh;
+  min-height:300px;
+  max-height:540px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+  touch-action:pan-y;
+  padding:14px 12px 22px;
+}
+.msg-row{
+  display:flex;
+  width:100%;
+  margin-bottom:10px;
+}
+.msg-row.left{justify-content:flex-start}
+.msg-row.right{justify-content:flex-end}
+
+.msg{
+  max-width:82%;
+  min-width:104px;
+  padding:8px 11px 6px;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  position:relative;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+/* Other Sender -> Left Side */
+.msg-row.left .msg{
+  background:#182640;
+  border:1px solid #273c63;
+  color:#eef4ff;
+  border-radius:4px 16px 16px 16px;
+}
+/* Me -> Right Side (WhatsApp Green-Teal) */
+.msg-row.right .msg{
+  background:#005c4b;
+  border:1px solid #0d7863;
+  color:#f2fffb;
+  border-radius:16px 4px 16px 16px;
+}
+.msg-sender{
+  display:block;
+  font-size:.73rem;
+  font-weight:700;
+  color:#53bdeb;
+  margin-bottom:2px;
+}
+.msg-del{
+  border:0;
+  background:none;
+  color:#ffb4ab;
+  cursor:pointer;
+  font-size:.72rem;
+  padding:0 4px 0 0;
+  opacity:.88;
+}
+.msg-del:hover{opacity:1;text-decoration:underline}
+.msg img{
+  display:block;
+  width:100%;
+  max-width:240px;
+  max-height:260px;
+  object-fit:cover;
+  border-radius:10px;
+  margin:3px 0 4px;
+  cursor:zoom-in;
+}
+.msg p{margin:0;white-space:pre-wrap;font-size:.95rem;line-height:1.45}
+.msg-foot{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:5px;
+  font-size:.68rem;
+  color:rgba(235,245,255,.76);
+  margin-top:4px;
+}
+.tick{font-weight:800;letter-spacing:-1px;color:#b8c7d9;font-size:.78rem}
+.tick.blue{color:#53bdeb}
+.empty{padding:40px 12px;color:var(--muted);text-align:center;font-size:.92rem}
+
+.scroll-down-btn{
+  position:absolute;
+  right:14px;
+  bottom:14px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid #2d4670;
+  background:#162744;
+  color:#e2eeff;
+  font-size:1.1rem;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.45);
+  z-index:5;
+}
+
+/* WhatsApp Style Photo Preview Strip */
+.img-preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:#132340;border-top:1px solid #2b4878}
+.img-preview-left{display:flex;align-items:center;gap:10px;min-width:0}
+.img-preview-left img{width:48px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #00a884;flex:none}
+.img-preview-left span{font-size:.82rem;color:#cfe2ff}
+.clear-prev-btn{border:1px solid #ff8a85;background:rgba(255,138,133,.12);color:#ff8a85;border-radius:999px;padding:4px 10px;font-size:.78rem;cursor:pointer}
+
+.composer{display:flex;gap:6px;padding:10px 12px;background:#101d35;border-top:1px solid rgba(92,139,210,.2);align-items:center}
+.composer .field{flex:1;min-width:0;border-radius:999px;padding:9px 14px;background:#091224}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid #2b446e;background:#162747;display:grid;place-items:center;cursor:pointer;flex:none;font-size:1.05rem}
+.icon-btn:hover{border-color:#00a884}
+.send-btn{padding:9px 16px;border-radius:999px;border:0;background:#00a884;color:#06131a;font-weight:800;cursor:pointer;flex:none}
+.download-img{display:inline-block;margin-top:2px;font-size:.75rem;color:#8be9fd;text-decoration:underline}
+
+@media(max-width:700px){
+  .top .wrap{min-height:78px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+  .logo{top:16px;transform:translate(-50%,0)}
+  .logo .brandmark{display:none}
+  .brandtext strong{font-size:1.05rem}
+  .brandtext small{font-size:.56rem}
+  .top nav{margin-right:auto}
+  .lang{width:auto;margin-left:auto}
+  .hero-premium{grid-template-columns:1fr;padding:25px 22px 22px;border-radius:24px;gap:0}
+  .hero-art{height:180px;grid-row:2}
+  .book-stack{transform:scale(.78) rotate(-8deg)}
+  .art-orbit{transform:scale(.78) rotate(-28deg)}
+  .orbit-two{transform:scale(.78) rotate(42deg)}
+  .hero-bottom{margin-top:0;gap:16px;justify-content:space-between}
+  .hero-bottom div{display:flex;flex-direction:column;gap:0}
+  .hero-bottom strong{font-size:1rem}
+  .hero-bottom span{font-size:.68rem}
+  .section-intro{align-items:start;flex-direction:column;margin-top:32px}
+  .stage{padding:16px;border-radius:18px}
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  .wrap{padding-inline:14px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Markaz-e-Ilm"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3 29 13 40 8 35 19 45 24 35 29 40 40 29 35 24 45 19 35 8 40 13 29 3 24 13 19 8 8 19 13Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M24 12 36 24 24 36 12 24Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="4" fill="currentColor"/></svg></span><span class="brandtext"><strong>Markaz-e-Ilm</strong><small>ज्ञान का केंद्र · Learn • Grow • Excel</small></span></a>
+  <nav id="mainNav"><a href="#home" id="nav-home">होम</a><a href="#chat" id="nav-chat" aria-label="Community" title="Community" style="font-size:1.15rem;padding:5px 9px;opacity:.58">···</a></nav>
+  <div class="lang" role="group" aria-label="Medium"><button type="button" id="lang-hi" aria-pressed="true">हिन्दी</button><button type="button" id="lang-en" aria-pressed="false">English</button></div>
+</div></header>
+<main class="wrap" id="app"></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ---------- CONTENT ---------- */
+const N=(t,s)=>({t,b:s.split('|')});
+const DATA={
+1:{
+"हिंदी":[N("स्वर","अ आ इ ई उ ऊ ऋ ए ऐ ओ औ स्वर हैं।|अं (अनुस्वार) और अः (विसर्ग) भी साथ पढ़े जाते हैं।|स्वर बोलने के लिए किसी और अक्षर की मदद नहीं लेते।"),N("व्यंजन","क से ज्ञ तक के अक्षर व्यंजन हैं।|क ख ग घ ङ क वर्ग के अक्षर हैं, च छ ज झ ञ च वर्ग के।|व्यंजन में स्वर जुड़ने से मात्रा बनती है: क + आ = का।"),N("सरल शब्द","दो अक्षर के शब्द: घर, जल, फल, कल।|तीन अक्षर के शब्द: कमल, बरतन, गमला।|शब्द पढ़ते समय अक्षरों को जोड़कर बोलें।")],
+"English":[N("Alphabet","There are 26 letters in the English alphabet.|A, E, I, O, U are vowels. The other 21 letters are consonants.|Every letter has a capital form (A) and a small form (a)."),N("Naming Words","A word that names a person, place, animal or thing is a naming word (noun).|Person: boy, teacher. Place: school, park.|Animal: cat, cow. Thing: book, ball."),N("Three-letter Words","a-sound: cat, bat, hat, mat.|o-sound: dog, pot, hop, top.|Read slowly: c-a-t, cat.")],
+"गणित":[N("गिनती 1 से 100","1 से 10: एक, दो, तीन, चार, पाँच, छह, सात, आठ, नौ, दस।|दस इकाइयाँ मिलकर एक दहाई बनती हैं।|गिनती आगे बढ़ती है: 21, 22, 23..."),N("जोड़ और घटाव","जोड़ (+) का मतलब मिलाना है: 3 + 2 = 5।|घटाव (−) का मतलब निकालना है: 5 − 2 = 3।|किसी संख्या में 0 जोड़ने पर संख्या वैसी ही रहती है: 7 + 0 = 7।"),N("आकृतियाँ","गोला गोल होता है, जैसे गेंद।|तिकोन की 3 भुजाएँ होती हैं।|चौकोर की 4 भुजाएँ बराबर होती हैं, आयत की सामने वाली भुजाएँ बराबर होती हैं।")],
+"हमारा परिवेश (EVS)":[N("मेरा परिवार","परिवार में माँ, पिता, दादा-दादी और भाई-बहन होते हैं।|परिवार के लोग एक-दूसरे की मदद करते हैं।"),N("हमारा शरीर","आँख से देखते हैं, कान से सुनते हैं, नाक से सूँघते हैं।|जीभ से स्वाद और त्वचा से स्पर्श पता चलता है।|ये पाँच ज्ञानेंद्रियाँ हैं।"),N("पौधे और जानवर","पौधों को पानी, हवा और धूप चाहिए।|जानवरों को भोजन, पानी और रहने की जगह चाहिए।")]
+},
+2:{
+"हिंदी":[N("मात्राएँ","आ की ा: काम, इ की ि: दिन, ई की ी: पानी।|उ की ु: पुल, ऊ की ू: फूल।|ए की े: बेल, ऐ की ै: बैल, ओ की ो: मोर, औ की ौ: चौक।"),N("संज्ञा","किसी व्यक्ति, स्थान, वस्तु या प्राणी के नाम को संज्ञा कहते हैं।|उदाहरण: राम, दिल्ली, किताब, गाय।"),N("विलोम शब्द","विलोम शब्द का अर्थ उलटा होता है।|दिन-रात, सुख-दुख, ऊपर-नीचे, सच-झूठ, आना-जाना।")],
+"English":[N("Singular and Plural","Singular means one, plural means more than one: book, books.|Add -es after s, x, ch, sh: box, boxes.|Some change fully: man, men; child, children."),N("A and An","Use a before a consonant sound: a cat, a pen.|Use an before a vowel sound: an apple, an egg."),N("Opposites","hot - cold, big - small, up - down.|happy - sad, day - night, open - close.")],
+"गणित":[N("दो अंकों का जोड़-घटाव","संख्या में दहाई और इकाई अलग रखकर जोड़ें: 23 + 14 = 37।|इकाइयों का जोड़ 10 या ज्यादा हो तो हासिल दहाई में जाता है: 28 + 15 = 43।|घटाव में इकाई छोटी हो तो दहाई से उधार लेते हैं: 42 − 17 = 25।"),N("पहाड़े","2 का पहाड़ा: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20।|5 के पहाड़े में अंत हमेशा 0 या 5 आता है।|10 के पहाड़े में संख्या के आगे 0 लगाते हैं।"),N("समय और पैसा","छोटी सुई घंटा और बड़ी सुई मिनट बताती है।|1 घंटा = 60 मिनट।|1 रुपया = 100 पैसे।")],
+"हमारा परिवेश (EVS)":[N("हमारा भोजन","अनाज, दालें, फल, सब्जियाँ और दूध हमें ऊर्जा और ताकत देते हैं।|संतुलित भोजन में सभी चीजें होती हैं।|खाने से पहले हाथ धोएँ।"),N("जानवर और उनके घर","शेर गुफा में, चिड़िया घोंसले में और मधुमक्खी छत्ते में रहती है।|पालतू जानवर इंसानों के साथ रहते हैं।"),N("स्वच्छता","रोज नहाएँ, दाँत साफ करें और साफ कपड़े पहनें।|कचरा कूड़ेदान में डालें।")]
+},
+3:{
+"हिंदी":[N("शब्द-भेद","संज्ञा: नाम (राम, नदी)। सर्वनाम: संज्ञा की जगह आने वाला शब्द (वह, हम)।|विशेषण: गुण बताता है (लाल, मीठा)।|क्रिया: काम बताती है (खेलना, पढ़ना)।"),N("पर्यायवाची शब्द","एक जैसे अर्थ वाले शब्द: जल, पानी, नीर।|सूरज, सूर्य, दिनकर। फूल, पुष्प, सुमन।"),N("विराम चिह्न","पूर्ण विराम (।) वाक्य के अंत में लगता है।|प्रश्नवाचक चिह्न (?) प्रश्न के अंत में।|अल्प विराम (,) थोड़ा रुकने के लिए।")],
+"English":[N("Parts of Speech","Noun names a thing, pronoun replaces a noun (he, she, it).|Verb shows action (run, eat). Adjective describes a noun (red, tall).|Every sentence begins with a capital letter and ends with a full stop."),N("Simple Tenses","Present: I play. Past: I played. Future: I will play.|The verb changes with the time of the action."),N("Punctuation","Full stop (.) ends a statement, question mark (?) ends a question.|Comma (,) separates items in a list.")],
+"गणित":[N("तीन अंकों की संख्याएँ","तीन अंकों की संख्या में सैकड़ा, दहाई और इकाई होती हैं।|345 = 3 सैकड़ा + 4 दहाई + 5 इकाई।|बड़ी संख्या वही है जिसका सैकड़े वाला अंक बड़ा हो।"),N("गुणा और भाग","गुणा बार-बार जोड़ना है: 4 × 3 = 4 + 4 + 4 = 12।|भाग बराबर बाँटना है: 12 ÷ 3 = 4।|गुणा और भाग एक-दूसरे के उलटे हैं।"),N("माप और भिन्न","1 मीटर = 100 सेमी, 1 किग्रा = 1000 ग्राम, 1 लीटर = 1000 मिली।|आधा = 1/2 और चौथाई = 1/4।")],
+"हमारा परिवेश (EVS)":[N("पौधे के भाग","जड़ पानी सोखती है और पौधे को मिट्टी में थामती है।|तना पौधे को सहारा देता है।|पत्तियाँ भोजन बनाती हैं और फूल से फल बनता है।"),N("जल और जल चक्र","जल के स्रोत: नदी, तालाब, कुआँ, वर्षा।|सूरज की गर्मी से पानी भाप बनता है (वाष्पीकरण), बादल बनते हैं और बारिश होती है।"),N("भोजन के स्रोत","भोजन पौधों और जानवरों से मिलता है।|शाकाहारी पौधे खाते हैं, माँसाहारी जानवर खाते हैं, सर्वाहारी दोनों।")],
+"सामान्य ज्ञान":[N("भारत","राष्ट्रीय पशु बाघ, राष्ट्रीय पक्षी मोर, राष्ट्रीय फूल कमल।|राजधानी नई दिल्ली है।|स्वतंत्रता दिवस 15 अगस्त और गणतंत्र दिवस 26 जनवरी को मनाया जाता है।"),N("सप्ताह और महीने","सप्ताह में 7 दिन और साल में 12 महीने होते हैं।|साल में 365 दिन होते हैं, लीप वर्ष में 366।")],
+"कंप्यूटर":[N("कंप्यूटर के भाग","मॉनिटर स्क्रीन है, सीपीयू कंप्यूटर का दिमाग है।|कीबोर्ड और माउस से हम कंप्यूटर को निर्देश देते हैं (इनपुट)।|मॉनिटर और प्रिंटर से परिणाम मिलता है (आउटपुट)।")]
+},
+4:{
+"हिंदी":[N("लिंग और वचन","पुल्लिंग: लड़का, घोड़ा। स्त्रीलिंग: लड़की, घोड़ी।|एकवचन से एक और बहुवचन से अनेक का पता चलता है: लड़का, लड़के; लड़की, लड़कियाँ।"),N("काल","भूतकाल बीते समय को बताता है: उसने खाया।|वर्तमान काल अभी का काम: वह खाता है।|भविष्यत् काल आने वाला समय: वह खाएगा।"),N("मुहावरे","आँखों का तारा: बहुत प्यारा।|नाक कटना: बेइज्जती होना।|दाँतों तले उँगली दबाना: हैरान होना।")],
+"English":[N("Tenses","Simple present: She reads. Simple past: She read. Simple future: She will read.|Use am, is, are with I, he/she/it, you/we/they."),N("Prepositions","in, on, under, behind, between and near show position.|The cat is under the table. The book is on the shelf."),N("Conjunctions","and, but, or, because join words and sentences.|I like tea but she likes coffee.")],
+"गणित":[N("बड़ी संख्याएँ","चार अंकों की संख्या में हजार, सैकड़ा, दहाई और इकाई होती हैं।|5 हजार का मतलब 5000 है।|संख्याओं की तुलना बाएँ अंक से शुरू करें।"),N("परिमाप और क्षेत्रफल","परिमाप बाहरी किनारों की कुल लंबाई है।|आयत का परिमाप = 2 × (लंबाई + चौड़ाई)।|वर्ग का परिमाप = 4 × भुजा।|आयत का क्षेत्रफल = लंबाई × चौड़ाई।"),N("समय","एक दिन में 24 घंटे होते हैं।|दोपहर 12 बजे के बाद का समय PM और पहले का AM कहलाता है।")],
+"हमारा परिवेश (EVS)":[N("जानवरों में अनुकूलन","ऊँट के लंबे पैर और कूबड़ उसे रेगिस्तान में रहने में मदद करते हैं।|ध्रुवीय भालू की मोटी खाल उसे ठंड से बचाती है।"),N("हवा","हवा में नाइट्रोजन लगभग 78% और ऑक्सीजन लगभग 21% होती है।|साँस लेने के लिए ऑक्सीजन जरूरी है।"),N("पाचन तंत्र","भोजन मुँह से पेट और फिर आँतों में जाता है।|दाँत भोजन को चबाते हैं और पेट उसे पचाता है।")],
+"सामान्य ज्ञान":[N("भारत के राज्य और राजधानी","भारत में 28 राज्य हैं।|उत्तर प्रदेश: लखनऊ, राजस्थान: जयपुर, बिहार: पटना, महाराष्ट्र: मुंबई।"),N("महत्वपूर्ण दिन","शिक्षक दिवस 5 सितंबर, बाल दिवस 14 नवंबर।|गांधी जयंती 2 अक्टूबर।")],
+"कंप्यूटर":[N("कीबोर्ड और पेंट","कीबोर्ड पर अक्षर, अंक और कंट्रोल कीज होती हैं।|Enter नई लाइन के लिए, Backspace मिटाने के लिए।|MS Paint में चित्र बनाने के लिए ब्रश और रंग इस्तेमाल करते हैं।")]
+},
+5:{
+"हिंदी":[N("वाक्य के भेद","कथन वाक्य: राम पढ़ता है।|प्रश्नवाचक: क्या राम पढ़ता है?|आज्ञावाचक: राम, पढ़ो।|विस्मयादिबोधक: वाह! कितना सुंदर!"),N("विराम चिह्न","पूर्ण विराम (।), अल्प विराम (,), प्रश्नवाचक (?), विस्मयादिबोधक (!)।|उद्धरण चिह्न (\" \") किसी के कहे शब्द दिखाने के लिए।"),N("अनेकार्थी शब्द","कुछ शब्दों के एक से अधिक अर्थ होते हैं।|कर: हाथ, किरण, टैक्स।|कनक: सोना, धतूरा।")],
+"English":[N("Types of Sentences","Declarative states a fact: She sings.|Interrogative asks: Does she sing?|Imperative orders: Sing.|Exclamation shows feeling: What a voice!"),N("Continuous Tenses","Present continuous: is/am/are + verb-ing. She is singing.|Past continuous: was/were + verb-ing. She was singing."),N("Active and Passive","Active: Ravi writes a letter.|Passive: A letter is written by Ravi.")],
+"गणित":[N("बड़ी संख्याएँ","भारतीय पद्धति: इकाई, दहाई, सैकड़ा, हजार, दस हजार, लाख।|10 लाख को 1 million कहते हैं।|1 लाख = 100000।"),N("गुणनखंड, HCF और LCM","अभाज्य संख्या के केवल दो गुणनखंड होते हैं: 2, 3, 5, 7।|HCF सबसे बड़ा समान गुणनखंड है, LCM सबसे छोटा समान गुणज।"),N("भिन्न और दशमलव","समान हर वाली भिन्नों में अंश जोड़ते या घटाते हैं।|दशमलव: 0.5 = 1/2, 0.25 = 1/4।"),N("आयतन","घनाभ का आयतन = लंबाई × चौड़ाई × ऊँचाई।|इकाई घन सेमी (cm³) है।")],
+"हमारा परिवेश (EVS)":[N("सौरमंडल","सूर्य एक तारा है और सौरमंडल का केंद्र है।|8 ग्रह: बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण, वरुण।|पृथ्वी पर जीवन है क्योंकि यहाँ पानी और हवा है।"),N("प्रदूषण","वायु प्रदूषण धुएँ और गंदी गैसों से होता है।|जल प्रदूषण नदियों में कचरा डालने से होता है।|पेड़ लगाकर और कचरा कम करके हम बचाव कर सकते हैं।"),N("आहार श्रृंखला","घास → हिरण → शेर एक आहार श्रृंखला है।|इसकी शुरुआत हमेशा पौधे से होती है।")],
+"सामान्य ज्ञान":[N("भारत की नदियाँ और पर्वत","गंगा, यमुना, ब्रह्मपुत्र उत्तर भारत की प्रमुख नदियाँ हैं।|हिमालय भारत का सबसे ऊँचा पर्वत है।"),N("राष्ट्रीय प्रतीक","राष्ट्रीय ध्वज तिरंगा है: केसरिया, सफेद और हरा, बीच में 24 तीलियों वाला अशोक चक्र।|राष्ट्रीय पशु बाघ और राष्ट्रीय पक्षी मोर है।")],
+"कंप्यूटर":[N("इंटरनेट और सुरक्षा","इंटरनेट दुनिया भर के कंप्यूटरों का नेटवर्क है।|अपना पासवर्ड किसी को न बताएँ।|अजनबियों से बातचीत न करें और अजीब लिंक पर क्लिक न करें।")]
+},
+6:{
+"हिंदी":[N("संज्ञा के भेद","व्यक्तिवाचक: किसी खास का नाम (गंगा, राम)।|जातिवाचक: पूरी जाति का नाम (नदी, लड़का)।|भाववाचक: भाव या गुण का नाम (मिठास, बचपन)।"),N("संधि","दो वर्णों के मेल से हुए बदलाव को संधि कहते हैं।|स्वर संधि: विद्या + आलय = विद्यालय (दीर्घ संधि)।"),N("पत्र लेखन","औपचारिक पत्र प्रधानाचार्य या अधिकारी को लिखते हैं, अनौपचारिक मित्र या परिवार को।|ढाँचा: पता, तिथि, संबोधन, विषय, मुख्य भाग, समापन।")],
+"English":[N("Parts of Speech","Eight parts: noun, pronoun, adjective, verb, adverb, preposition, conjunction, interjection.|Adverb tells how, when or where an action happens: She walks slowly."),N("Tenses","12 tenses: present, past, future, each simple, continuous, perfect and perfect continuous.|Present perfect: has/have + V3. She has finished."),N("Letter Writing","Formal letter: to a Principal or editor, with sender's address, date, subject line and Yours faithfully.|Informal letter: to a friend, begins Dear + name and ends Yours lovingly.")],
+"गणित":[N("संख्याएँ","प्राकृत संख्याएँ 1 से शुरू होती हैं और पूर्ण संख्याएँ 0 से।|1 million = 10 लाख।"),N("गुणनखंड, HCF, LCM","अभाज्य संख्या के ठीक दो गुणनखंड होते हैं (2, 3, 5, 7)।|2 से विभाज्य: अंतिम अंक सम। 3 से: अंकों का योग 3 से विभाज्य। 5 से: अंत में 0 या 5। 9 से: अंकों का योग 9 से विभाज्य।|दो संख्याओं का HCF × LCM = दोनों संख्याओं का गुणनफल।"),N("भिन्न और क्षेत्रमिति","उचित भिन्न 1 से छोटी, अनुचित भिन्न 1 से बड़ी होती है।|आयत का परिमाप = 2(l + b), क्षेत्रफल = l × b।|वर्ग का परिमाप = 4a, क्षेत्रफल = a²।")],
+"विज्ञान":[N("भोजन के घटक","कार्बोहाइड्रेट ऊर्जा, प्रोटीन वृद्धि और वसा ऊर्जा संचय के लिए है।|विटामिन C की कमी से स्कर्वी, विटामिन D से रिकेट्स, विटामिन A से रतौंधी होती है।|आयरन की कमी से एनीमिया और आयोडीन की कमी से घेंघा होता है।"),N("पदार्थों का पृथक्करण","हाथ से चुनना, फटकना, छानना, अवसादन और निथारना, निस्यंदन, वाष्पीकरण।|नमक के घोल से नमक वाष्पीकरण द्वारा अलग होता है।"),N("प्रकाश, विद्युत और चुंबक","पारदर्शी, पारभासी और अपारदर्शी वस्तुएँ प्रकाश को अलग तरह से गुजरने देती हैं।|बंद परिपथ में ही बल्ब जलता है। धातुएँ चालक और रबर-प्लास्टिक कुचालक हैं।|चुंबक के सजातीय ध्रुव प्रतिकर्षित और विजातीय आकर्षित करते हैं।")],
+"सामाजिक विज्ञान":[N("इतिहास: आरंभिक मानव और सभ्यता","आरंभिक मानव शिकार और भोजन संग्रह करते थे।|खेती लगभग 10,000 साल पहले शुरू हुई।|हड़प्पा सभ्यता के नगर हड़प्पा और मोहनजोदड़ो थे, जहाँ नियोजित सड़कें और नालियाँ थीं।"),N("भूगोल: पृथ्वी","सौरमंडल में 8 ग्रह हैं।|घूर्णन 24 घंटे का है (दिन-रात) और परिक्रमण लगभग 365¼ दिन का है।|मंडल: स्थलमंडल, जलमंडल, वायुमंडल, जैवमंडल। पृथ्वी का लगभग 71% भाग जल है।"),N("नागरिक शास्त्र: विविधता और सरकार","भारत में भाषा, धर्म और रहन-सहन की विविधता है।|सरकार के तीन स्तर: स्थानीय (ग्राम पंचायत), राज्य और केंद्र।|लोकतंत्र में जनता अपने प्रतिनिधि चुनती है।")],
+"संस्कृत":[N("सर्वनाम","अहम् (मैं), त्वम् (तुम), सः (वह), सा (वह स्त्री), तत् (वह वस्तु)।|पुरुष तीन होते हैं: प्रथम, मध्यम, उत्तम।"),N("धातु रूप","पठ् धातु: पठति (वह पढ़ता है), पठतः (दो), पठन्ति (अनेक)।|गम् धातु: गच्छति। खाद् धातु: खादति।|वचन तीन हैं: एकवचन, द्विवचन, बहुवचन।")],
+"कंप्यूटर":[N("हार्डवेयर और सॉफ्टवेयर","इनपुट: कीबोर्ड, माउस, स्कैनर। आउटपुट: मॉनिटर, प्रिंटर।|सिस्टम सॉफ्टवेयर (Windows) और एप्लिकेशन सॉफ्टवेयर (Word) दो प्रकार के हैं।"),N("MS Word शॉर्टकट","Ctrl+B बोल्ड, Ctrl+I इटैलिक, Ctrl+U अंडरलाइन।|Ctrl+C कॉपी, Ctrl+V पेस्ट, Ctrl+Z पूर्ववत, Ctrl+S सेव।")]
+},
+7:{
+"हिंदी":[N("विशेषण","गुणवाचक: मीठा, लाल। संख्यावाचक: पाँच, दोगुना।|परिमाणवाचक: थोड़ा, बहुत। सार्वनामिक: यह किताब, वह लड़का।"),N("उपसर्ग और प्रत्यय","उपसर्ग शब्द के पहले लगता है: अ + सत्य = असत्य, सु + दर = सुंदर।|प्रत्यय शब्द के बाद लगता है: सुंदर + ता = सुंदरता, बच + पन = बचपन।"),N("मुहावरे और लोकोक्तियाँ","मुहावरा वाक्यांश है: हाथ मलना (पछताना)।|लोकोक्ति पूरा वाक्य है: जैसी करनी वैसी भरनी।")],
+"English":[N("Active and Passive Voice","Active: Ram eats a mango.|Passive: A mango is eaten by Ram.|Passive = object + be verb + V3 + by + subject."),N("Direct and Indirect Speech","Direct: She said, \"I am tired.\"|Indirect: She said that she was tired.|Present tense usually moves back to past in reported speech."),N("Modals","can, could, may, might, must, should, will, would.|Modals take the base verb: She can swim. You must go.")],
+"गणित":[N("पूर्णांक, भिन्न, समीकरण","(−) × (−) = (+), (+) × (−) = (−)।|सरल समीकरण में पद इधर से उधर ले जाने पर चिह्न बदल जाता है।"),N("रेखा, कोण, त्रिभुज","पूरक कोणों का योग 90° और संपूरक कोणों का योग 180° होता है।|त्रिभुज के तीनों कोणों का योग 180° होता है।|बाह्य कोण = दो अंतः सम्मुख कोणों का योग।|पाइथागोरस: a² + b² = c²। सर्वांगसमता: SSS, SAS, ASA, RHS।"),N("राशियों की तुलना और क्षेत्रमिति","प्रतिशत का अर्थ प्रति सौ है। लाभ = विक्रय मूल्य − क्रय मूल्य।|साधारण ब्याज SI = PRT/100।|वृत्त की परिधि = 2πr, क्षेत्रफल = πr²।|समांतर चतुर्भुज का क्षेत्रफल = आधार × ऊँचाई, त्रिभुज का ½ × आधार × ऊँचाई।|घातांक: aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, a⁰ = 1।")],
+"विज्ञान":[N("पोषण और श्वसन","प्रकाश संश्लेषण: CO₂ + H₂O → ग्लूकोज + O₂ (क्लोरोफिल और धूप में)।|जंतु पोषण के चरण: अंतर्ग्रहण, पाचन, अवशोषण, स्वांगीकरण, बहिष्कार।|श्वसन: ग्लूकोज + O₂ → CO₂ + जल + ऊर्जा।"),N("ऊष्मा, अम्ल-क्षार और परिवर्तन","चालन, संवहन और विकिरण ऊष्मा के संचरण की तीन विधियाँ हैं।|अम्ल नीले लिटमस को लाल और क्षार लाल लिटमस को नीला करता है।|अम्ल + क्षार → लवण + जल (उदासीनीकरण)।|जंग लगना रासायनिक परिवर्तन है।"),N("गति, समय और विद्युत धारा","चाल = दूरी / समय। इकाई m/s या km/h।|विद्युत धारा के प्रभाव: ऊष्मीय, चुंबकीय और रासायनिक।|फ्यूज अधिक धारा से बचाता है।")],
+"सामाजिक विज्ञान":[N("इतिहास: सल्तनत और मुगल","दिल्ली सल्तनत की स्थापना 1206 में कुतुबुद्दीन ऐबक ने की।|पानीपत की पहली लड़ाई 1526 में हुई और बाबर ने मुगल साम्राज्य की नींव रखी।|अकबर ने 1556 से 1605 तक शासन किया। शाहजहाँ ने ताजमहल बनवाया।"),N("भूगोल: पृथ्वी का भीतर और वायुमंडल","पृथ्वी की परतें: भूपर्पटी, मैंटल और कोर।|चट्टानें तीन प्रकार की हैं: आग्नेय, अवसादी और रूपांतरित।|वायुमंडल की परतें: क्षोभमंडल, समतापमंडल, मध्यमंडल, बाह्यमंडल।"),N("नागरिक शास्त्र: समानता और राज्य सरकार","लोकतंत्र में सभी नागरिक समान हैं।|राज्य सरकार: राज्यपाल, मुख्यमंत्री और विधायक (MLA)।")],
+"संस्कृत":[N("शब्द रूप","लता (स्त्री), फल (नपुंसक), बालक (पुल्लिंग) के रूप सात विभक्तियों में चलते हैं।"),N("संख्याएँ","एक, द्वि, त्रि, चतुर्, पञ्च, षट्, सप्त, अष्ट, नव, दश।|संख्या के रूप लिंग के अनुसार बदलते हैं।")],
+"कंप्यूटर":[N("MS Excel","Excel में कॉलम अक्षरों से और पंक्तियाँ संख्याओं से पहचानी जाती हैं। सेल का नाम A1, B2 जैसा होता है।|=SUM(A1:A5) जोड़ और =AVERAGE(A1:A5) औसत निकालता है।"),N("बाइनरी संख्या","कंप्यूटर केवल 0 और 1 समझता है।|दशमलव 5 = बाइनरी 101।|1 बाइट = 8 बिट, 1 KB = 1024 बाइट।")]
+},
+8:{
+"हिंदी":[N("समास","तत्पुरुष: राजकुमार। द्वंद्व: माता-पिता। कर्मधारय: नीलकमल।|द्विगु: त्रिलोक। बहुव्रीहि: दशानन (दस हैं आनन जिसके, रावण)।|अव्ययीभाव: यथाशक्ति।"),N("संधि","दीर्घ: विद्या + आलय = विद्यालय।|गुण: महा + ईश = महेश।|वृद्धि: एक + एक = एकैक।|यण: इति + आदि = इत्यादि।"),N("अलंकार","अनुप्रास: वर्ण की बार-बार आवृत्ति।|उपमा: तुलना, जैसे मुख चंद्रमा-सा सुंदर है।|रूपक: उपमेय पर उपमान का आरोप।")],
+"English":[N("Clauses and Conditionals","Zero conditional: If you heat ice, it melts.|First conditional: If it rains, we will stay home.|Second conditional: If I were rich, I would travel."),N("Writing Skills","Notice: heading, date, content, name and designation.|Email: subject line, greeting, body, closing.|Article: catchy title, introduction, body, conclusion."),N("Vocabulary","Synonyms are words with similar meaning: big, huge, large.|Antonyms are opposites: brave, cowardly.|Idiom: a piece of cake means very easy.")],
+"गणित":[N("परिमेय संख्याएँ और रैखिक समीकरण","परिमेय संख्या p/q रूप में होती है, q ≠ 0।|योज्य तत्समक 0 और गुणात्मक तत्समक 1 है।|एक चर वाले समीकरण को पदांतरण करके हल करते हैं।"),N("चतुर्भुज और क्षेत्रमिति","चतुर्भुज के चारों कोणों का योग 360° होता है।|आयत के विकर्ण बराबर होते हैं, समचतुर्भुज के विकर्ण एक-दूसरे को लंबवत समद्विभाजित करते हैं।|समलंब का क्षेत्रफल = ½(a + b) × h।|घनाभ का आयतन lbh, पृष्ठीय क्षेत्रफल 2(lb + bh + hl)।|बेलन का आयतन πr²h। घन का पृष्ठीय क्षेत्रफल 6a²।"),N("घात, सर्वसमिकाएँ, चक्रवृद्धि ब्याज","(a + b)² = a² + 2ab + b², (a − b)² = a² − 2ab + b²।|a² − b² = (a + b)(a − b)।|चक्रवृद्धि मिश्रधन A = P(1 + R/100)ⁿ और CI = A − P।")],
+"विज्ञान":[N("फसल उत्पादन और सूक्ष्मजीव","खरीफ फसलें जून-जुलाई में बोई जाती हैं (धान, मक्का), रबी अक्टूबर-नवंबर में (गेहूँ, चना, मटर)।|सूक्ष्मजीव: जीवाणु, विषाणु, कवक, प्रोटोजोआ।|पाश्चर ने पाश्चुरीकरण खोजा, फ्लेमिंग ने पेनिसिलिन और जेनर ने चेचक का टीका बनाया।"),N("बल, दाब, घर्षण और ध्वनि","दाब = बल / क्षेत्रफल, इकाई पास्कल (N/m²)।|घर्षण गति का विरोध करता है।|ध्वनि कंपन से बनती है। आवृत्ति की इकाई हर्ट्ज है।|मनुष्य की श्रव्य सीमा लगभग 20 Hz से 20,000 Hz है।"),N("कोशिका, जनन और पदार्थ","कोशिका के भाग: कोशिका झिल्ली, कोशिका द्रव्य और केंद्रक। रॉबर्ट हुक ने 1665 में कोशिका देखी।|पादप कोशिका में कोशिका भित्ति और हरितलवक होते हैं।|किशोरावस्था लगभग 11 से 19 वर्ष की होती है।|धातुएँ चमकीली, आघातवर्ध्य और विद्युत की सुचालक होती हैं।")],
+"सामाजिक विज्ञान":[N("इतिहास: ब्रिटिश शासन","प्लासी का युद्ध 1757 में और बक्सर का युद्ध 1764 में हुआ।|1857 का विद्रोह मेरठ से 10 मई 1857 को शुरू हुआ। रानी लक्ष्मीबाई और बहादुर शाह जफर इसके प्रमुख नाम थे।|इंडियन नेशनल कांग्रेस की स्थापना 1885 में हुई और भारत 15 अगस्त 1947 को स्वतंत्र हुआ।"),N("भूगोल: संसाधन","प्राकृतिक संसाधन: हवा, पानी, मिट्टी। मानव निर्मित: सड़क, मशीन।|नवीकरणीय संसाधन फिर बन सकते हैं (सौर ऊर्जा), अनवीकरणीय नहीं (कोयला)।"),N("नागरिक शास्त्र: संविधान और संसद","प्रस्तावना में भारत को संप्रभु, समाजवादी, पंथनिरपेक्ष, लोकतंत्रात्मक गणराज्य कहा गया है।|संसद के दो सदन हैं: लोकसभा और राज्यसभा।|न्यायपालिका: सर्वोच्च न्यायालय, उच्च न्यायालय, जिला न्यायालय।")],
+"संस्कृत":[N("कारक और विभक्ति","प्रथमा कर्ता, द्वितीया कर्म, तृतीया करण, चतुर्थी संप्रदान।|पंचमी अपादान, षष्ठी संबंध, सप्तमी अधिकरण।|संबोधन पुकारने के लिए।"),N("धातु रूप","लट् लकार वर्तमान काल, लृट् भविष्यत् और लङ् भूतकाल बताता है।|पठ् धातु: पठति, पठिष्यति, अपठत्।")],
+"कंप्यूटर":[N("HTML की शुरुआत","<h1> शीर्षक, <p> अनुच्छेद, <a href> लिंक और <img> चित्र के लिए टैग हैं।|वेब पेज को ब्राउज़र दिखाता है।"),N("नेटवर्क और साइबर सुरक्षा","LAN छोटे क्षेत्र का और WAN बड़े क्षेत्र का नेटवर्क है।|मजबूत पासवर्ड में अक्षर, अंक और चिह्न होते हैं।|फिशिंग संदेशों के लिंक पर क्लिक न करें।")]
+},
+9:{
+"हिंदी":[N("अलंकार","अनुप्रास: एक ही वर्ण की आवृत्ति। यमक: एक शब्द दो अर्थों में बार-बार।|श्लेष: एक शब्द के कई अर्थ एक साथ। उपमा: तुलना। रूपक: अभेद आरोप।|उत्प्रेक्षा: संभावना (मानो, जनु)। अतिशयोक्ति: बढ़ा-चढ़ाकर कहना।"),N("रस","श्रृंगार (रति), हास्य (हास), करुण (शोक), रौद्र (क्रोध), वीर (उत्साह)।|भयानक (भय), वीभत्स (जुगुप्सा), अद्भुत (विस्मय), शांत (निर्वेद)।"),N("लेखन कौशल","अनुच्छेद 80 से 100 शब्दों में, एक ही विचार पर लिखें।|औपचारिक पत्र में विषय और प्रेषक का पता अवश्य लिखें।")],
+"English":[N("Grammar","Tenses, modals, determiners, subject-verb agreement and reported speech.|Subject-verb agreement: a singular subject takes a singular verb (She plays, they play)."),N("Writing","Formal letter, article, story and notice are the common formats.|Always plan: introduction, 2 or 3 points, conclusion."),N("Literature Answers","Read the question, find the key word and answer in the number of words asked (often 30 to 50).|For characters, mention nature, actions and the lesson.")],
+"गणित":[N("संख्या पद्धति और बहुपद","परिमेय संख्या p/q रूप में होती है, अपरिमेय का दशमलव न रुकता है न दोहराता है (√2, π)।|शेषफल प्रमेय और गुणनखंड प्रमेय बहुपद हल करने में मदद करते हैं।|(a + b)² = a² + 2ab + b² और a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)।"),N("ज्यामिति","रेखा और कोण: ऊर्ध्वाधर सम्मुख कोण बराबर होते हैं।|त्रिभुज की सर्वांगसमता: SAS, ASA, SSS, RHS।|वृत्त के एक ही चाप के कोण बराबर होते हैं। चक्रीय चतुर्भुज के सम्मुख कोणों का योग 180° होता है।"),N("क्षेत्रमिति, सांख्यिकी, प्रायिकता","हीरोन का सूत्र: s = (a + b + c)/2, क्षेत्रफल = √(s(s−a)(s−b)(s−c))।|शंकु का आयतन ⅓πr²h, गोले का 4/3 πr³ और गोले का पृष्ठीय क्षेत्रफल 4πr²।|प्रायिकता P(E) = अनुकूल परिणाम / कुल परिणाम।")],
+"विज्ञान":[N("पदार्थ, परमाणु और अणु","पदार्थ की तीन अवस्थाएँ: ठोस, द्रव और गैस। K = °C + 273।|द्रव्यमान संरक्षण का नियम लैवोज़िए का और स्थिर अनुपात का नियम प्राउस्ट का है।|परमाणु क्रमांक = प्रोटॉन संख्या, द्रव्यमान संख्या = प्रोटॉन + न्यूट्रॉन।|एक मोल में 6.022 × 10²³ कण होते हैं।"),N("गति, बल, गुरुत्वाकर्षण और कार्य","v = u + at, s = ut + ½at², v² = u² + 2as।|न्यूटन का दूसरा नियम F = ma और संवेग p = mv।|गुरुत्वाकर्षण बल F = G M m / r²। पृथ्वी पर g = 9.8 m/s²।|कार्य W = F × s, गतिज ऊर्जा ½mv², स्थितिज ऊर्जा mgh, शक्ति = कार्य / समय।|ध्वनि का वेग v = f × λ।"),N("कोशिका, ऊतक और जीव विविधता","कोशिका में माइटोकॉन्ड्रिया ऊर्जा बनाता है (ऊर्जा घर) और राइबोसोम प्रोटीन।|ऊतक: पादप में विभाज्योतकी और स्थायी, जंतु में उपकला, संयोजी, पेशी और तंत्रिका।|ह्विटेकर के पाँच जगत: मोनेरा, प्रोटिस्टा, कवक, पादप, जंतु।")],
+"सामाजिक विज्ञान":[N("इतिहास: क्रांतियाँ","फ्रांसीसी क्रांति 1789 में शुरू हुई। बास्तील का पतन 14 जुलाई 1789 को हुआ। नारा: स्वतंत्रता, समानता, बंधुत्व।|रूसी क्रांति 1917 में लेनिन और बोल्शेविकों के नेतृत्व में हुई।|हिटलर 1933 में जर्मनी का चांसलर बना। वर्साय की संधि 1919 की है।"),N("भूगोल: भारत","भारत का क्षेत्रफल लगभग 3.28 मिलियन वर्ग किमी है और यह विश्व में सातवाँ सबसे बड़ा देश है।|अक्षांश 8°4′ उत्तर से 37°6′ उत्तर। कर्क रेखा 8 राज्यों से गुजरती है।|भारतीय मानक समय 82°30′ पूर्व देशांतर पर आधारित है।|भौतिक विभाग: हिमालय, उत्तरी मैदान, प्रायद्वीपीय पठार, मरुस्थल, तटीय मैदान, द्वीप।"),N("नागरिक शास्त्र और अर्थशास्त्र","संविधान 26 नवंबर 1949 को अपनाया गया और 26 जनवरी 1950 को लागू हुआ। प्रारूप समिति के अध्यक्ष डॉ. बी. आर. अंबेडकर थे।|उत्पादन के कारक: भूमि, श्रम, पूँजी, उद्यम।|सार्वजनिक वितरण प्रणाली (PDS) और बफर स्टॉक खाद्य सुरक्षा के साधन हैं।")],
+"सूचना प्रौद्योगिकी":[N("डिजिटल दस्तावेज़ और स्प्रेडशीट","वर्ड प्रोसेसर में शीर्षक, सूची और तालिका बनाई जाती है।|स्प्रेडशीट में =SUM(), =AVERAGE() जैसे फंक्शन हैं।"),N("साइबर सुरक्षा","मजबूत पासवर्ड रखें और दो-चरणीय सत्यापन चालू रखें।|अनजान लिंक और ओटीपी साझा न करें।")]
+},
+10:{
+"हिंदी":[N("वाक्य और वाच्य","रचना से वाक्य तीन प्रकार के हैं: सरल, संयुक्त और मिश्र।|कर्तृवाच्य: राम फल खाता है। कर्मवाच्य: राम से फल खाया जाता है। भाववाच्य: मुझसे चला नहीं जाता।"),N("लेखन कौशल","औपचारिक पत्र, अनुच्छेद, सूचना, विज्ञापन और संदेश लेखन।|सूचना में संस्था का नाम, तिथि, विषय और लेखक का पदनाम लिखें।"),N("मुहावरे और लोकोक्तियाँ","आसमान टूट पड़ना: अचानक मुसीबत आना।|ऊँची दुकान फीका पकवान: दिखावा ज्यादा, असलियत कम।")],
+"English":[N("Grammar","Tenses, modals, subject-verb concord, reported speech, gap-filling and editing.|In editing, check the verb form, article and preposition in each line."),N("Writing","Letter, article and analytical paragraph are the common formats.|Stay within the word limit and keep a clear paragraph for each idea."),N("Reading","Read the passage once for the idea and again for the answers.|Use your own words when the question asks for explanation.")],
+"गणित":[N("बीजगणित","यूक्लिड विभाजन प्रमेयिका: a = bq + r, 0 ≤ r < b। HCF × LCM = दोनों संख्याओं का गुणनफल।|द्विघात समीकरण ax² + bx + c = 0, विविक्तकर D = b² − 4ac, मूल x = (−b ± √D)/2a।|D > 0 दो भिन्न वास्तविक मूल, D = 0 बराबर मूल, D < 0 कोई वास्तविक मूल नहीं।|समांतर श्रेढ़ी: aₙ = a + (n − 1)d और Sₙ = n/2 [2a + (n − 1)d]।"),N("ज्यामिति और निर्देशांक","आधारभूत समानुपातिकता प्रमेय: DE ∥ BC हो तो AD/DB = AE/EC।|वृत्त की स्पर्श रेखा त्रिज्या पर लंबवत होती है और बाहरी बिंदु से बनी दो स्पर्श रेखाएँ बराबर होती हैं।|दूरी सूत्र √((x₂ − x₁)² + (y₂ − y₁)²)।|मध्य बिंदु ((x₁ + x₂)/2, (y₁ + y₂)/2)।"),N("त्रिकोणमिति, क्षेत्रमिति, सांख्यिकी","sin θ = लंब/कर्ण, cos θ = आधार/कर्ण, tan θ = लंब/आधार। sin²θ + cos²θ = 1।|sin: 0°→0, 30°→1/2, 45°→1/√2, 60°→√3/2, 90°→1।|बेलन का वक्र पृष्ठ 2πrh, शंकु का आयतन ⅓πr²h, गोले का पृष्ठ 4πr²।|माध्यक = l + ((n/2 − cf)/f) × h। बहुलक = l + ((f₁ − f₀)/(2f₁ − f₀ − f₂)) × h।|प्रायिकता = अनुकूल परिणाम / कुल परिणाम।")],
+"विज्ञान":[N("रसायन विज्ञान","अभिक्रियाओं के प्रकार: संयोजन, अपघटन, विस्थापन, द्विविस्थापन और रेडॉक्स।|pH स्केल 0 से 14: 7 से कम अम्लीय, 7 उदासीन, 7 से अधिक क्षारीय।|बेकिंग सोडा NaHCO₃, धावन सोडा Na₂CO₃·10H₂O, ब्लीचिंग पाउडर CaOCl₂, प्लास्टर ऑफ पेरिस CaSO₄·½H₂O।|कार्बन यौगिकों में सजातीय श्रेणी और क्रियात्मक समूह होते हैं। साबुनीकरण: वसा + क्षार → साबुन + ग्लिसरॉल।"),N("भौतिक विज्ञान","दर्पण सूत्र 1/v + 1/u = 1/f। लेंस सूत्र 1/v − 1/u = 1/f। आवर्धन m = h'/h = −v/u। क्षमता P = 1/f (डायोप्टर)।|ओम का नियम V = IR, शक्ति P = VI, ऊष्मा H = I²Rt।|श्रेणी क्रम में R = R₁ + R₂ और समांतर क्रम में 1/R = 1/R₁ + 1/R₂।|विद्युत मोटर फ्लेमिंग के बाएँ हाथ के नियम पर काम करती है।"),N("जीव विज्ञान","प्रकाश संश्लेषण: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂।|मनुष्य के हृदय में 4 कक्ष होते हैं।|मेंडल का एकल संकर 3:1 और द्विसंकर 9:3:3:1 अनुपात देता है।|XX मादा और XY नर होता है। पारिस्थितिक तंत्र में ऊर्जा का 10% नियम लागू होता है।")],
+"सामाजिक विज्ञान":[N("इतिहास","जलियाँवाला बाग हत्याकांड 13 अप्रैल 1919 को हुआ।|असहयोग आंदोलन 1920 से 1922। दांडी मार्च 12 मार्च 1930। गांधी-इरविन समझौता 1931।"),N("भूगोल","संसाधन और विकास, वन व वन्य जीव, जल संसाधन।|कृषि के मौसम: रबी, खरीफ और जायद।|खनिज, विनिर्माण उद्योग और परिवहन भारत के जीवन-रेखा कहे जाते हैं।"),N("राजनीति विज्ञान","सत्ता की साझेदारी: बेल्जियम और श्रीलंका के उदाहरण।|संघवाद में शक्तियाँ केंद्र और राज्यों में बँटी होती हैं।|राजनीतिक दल, लोकतंत्र के परिणाम और जाति-धर्म-लिंग के मुद्दे।"),N("अर्थशास्त्र","विकास के मापदंड: प्रति व्यक्ति आय और मानव विकास सूचकांक (HDI)।|अर्थव्यवस्था के क्षेत्रक: प्राथमिक, द्वितीयक और तृतीयक।|मुद्रा और साख, वैश्वीकरण और उपभोक्ता अधिकार।")],
+"सूचना प्रौद्योगिकी":[N("स्प्रेडशीट फंक्शन","=SUM, =AVERAGE, =MAX, =MIN और =IF(शर्त, सही, गलत) आम फंक्शन हैं।"),N("डेटाबेस","टेबल में रिकॉर्ड (पंक्ति) और फ़ील्ड (कॉलम) होते हैं। प्राइमरी की हर रिकॉर्ड को अलग पहचान देती है।|SQL उदाहरण: SELECT * FROM students;")]
+}
+};
+
+const DATA_EN={
+1:{
+"Hindi":[N("Vowels","The Hindi vowels are अ आ इ ई उ ऊ ऋ ए ऐ ओ औ.|अं (anusvar) and अः (visarg) are read along with them.|Vowels can be spoken without the help of any other letter."),N("Consonants","Letters from क to ज्ञ are consonants.|क ख ग घ ङ belong to the ka-group and च छ ज झ ञ to the cha-group.|A vowel joins a consonant as a matra: क + आ = का."),N("Simple Words","Two-letter words: घर (house), जल (water), फल (fruit), कल (tomorrow or yesterday).|Three-letter words: कमल (lotus), बरतन (utensil), गमला (flower pot).|Read a word by joining its letters smoothly.")],
+"English":[],
+"Maths":[N("Counting 1 to 100","Count 1 to 10: one, two, three, four, five, six, seven, eight, nine, ten.|Ten ones make one ten.|Counting goes on: 21, 22, 23..."),N("Addition and Subtraction","Addition (+) means putting together: 3 + 2 = 5.|Subtraction (−) means taking away: 5 − 2 = 3.|Adding 0 does not change a number: 7 + 0 = 7."),N("Shapes","A circle is round, like a ball.|A triangle has 3 sides.|A square has 4 equal sides. A rectangle has equal opposite sides.")],
+"EVS (Our Surroundings)":[N("My Family","A family has a mother, father, grandparents, brothers and sisters.|Family members help one another."),N("Our Body","Eyes see, ears hear and the nose smells.|The tongue tastes and the skin feels touch.|These are the five sense organs."),N("Plants and Animals","Plants need water, air and sunlight.|Animals need food, water and a place to live.")]
+},
+2:{
+"Hindi":[N("Matras (Vowel Signs)","The sign for आ is ा: काम.|इ is ि: दिन. ई is ी: पानी.|उ is ु: पुल. ऊ is ू: फूल.|ए is े: बेल. ऐ is ै: बैल. ओ is ो: मोर. औ is ौ: चौक."),N("Noun (Sangya)","A word that names a person, place, thing or animal is a noun (sangya).|Examples: राम, दिल्ली, किताब, गाय."),N("Opposites (Vilom)","Vilom words have opposite meanings.|दिन-रात (day-night), सुख-दुख (joy-sorrow), ऊपर-नीचे (up-down), सच-झूठ (truth-lie).")],
+"English":[],
+"Maths":[N("Two-digit Addition and Subtraction","Keep tens and ones apart when adding: 23 + 14 = 37.|If the ones add to 10 or more, carry a ten: 28 + 15 = 43.|If the ones are too small to subtract, borrow a ten: 42 − 17 = 25."),N("Tables","Table of 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.|In the table of 5 the last digit is always 0 or 5.|In the table of 10, put a 0 after the number."),N("Time and Money","The short hand of a clock shows hours and the long hand shows minutes.|1 hour = 60 minutes.|1 rupee = 100 paise.")],
+"EVS (Our Surroundings)":[N("Our Food","Grains, pulses, fruits, vegetables and milk give us energy and strength.|A balanced meal has all the food groups.|Wash your hands before eating."),N("Animals and Their Homes","A lion lives in a den, a bird in a nest and a bee in a hive.|Pet animals live with people."),N("Cleanliness","Bathe daily, brush your teeth and wear clean clothes.|Throw waste in the dustbin.")]
+},
+3:{
+"Hindi":[N("Parts of Speech in Hindi","Sangya (noun) names something: राम, नदी.|Sarvanam (pronoun) replaces a noun: वह, हम.|Visheshan (adjective) tells a quality: लाल, मीठा.|Kriya (verb) tells the action: खेलना, पढ़ना."),N("Synonyms","Words with similar meaning: जल, पानी, नीर (water).|सूरज, सूर्य, दिनकर (sun). फूल, पुष्प, सुमन (flower)."),N("Punctuation","Purna viram (।) ends a sentence.|A question mark (?) ends a question.|A comma (,) shows a short pause.")],
+"English":[],
+"Maths":[N("Three-digit Numbers","A three-digit number has hundreds, tens and ones.|345 = 3 hundreds + 4 tens + 5 ones.|The number with more hundreds is bigger."),N("Multiplication and Division","Multiplication is repeated addition: 4 × 3 = 4 + 4 + 4 = 12.|Division is sharing equally: 12 ÷ 3 = 4.|Multiplication and division are opposites."),N("Measurement and Fractions","1 metre = 100 cm, 1 kg = 1000 g, 1 litre = 1000 ml.|Half = 1/2 and a quarter = 1/4.")],
+"EVS (Our Surroundings)":[N("Parts of a Plant","Roots take in water and hold the plant in the soil.|The stem supports the plant.|Leaves make food and flowers turn into fruits."),N("Water and the Water Cycle","Sources of water: river, pond, well and rain.|Heat from the sun turns water into vapour (evaporation), clouds form and it rains."),N("Sources of Food","Food comes from plants and animals.|Herbivores eat plants, carnivores eat animals and omnivores eat both.")],
+"General Knowledge":[N("India","National animal: tiger. National bird: peacock. National flower: lotus.|The capital is New Delhi.|Independence Day is on 15 August and Republic Day on 26 January."),N("Week and Months","A week has 7 days and a year has 12 months.|A year has 365 days and a leap year has 366.")],
+"Computer":[N("Parts of a Computer","The monitor is the screen and the CPU is the brain of the computer.|The keyboard and mouse give instructions (input).|The monitor and printer show the results (output).")]
+},
+4:{
+"Hindi":[N("Gender and Number","Masculine: लड़का, घोड़ा. Feminine: लड़की, घोड़ी.|Singular means one and plural means many: लड़का → लड़के, लड़की → लड़कियाँ."),N("Tenses","Past: उसने खाया (he ate).|Present: वह खाता है (he eats).|Future: वह खाएगा (he will eat)."),N("Idioms","आँखों का तारा: very dear.|नाक कटना: to be disgraced.|दाँतों तले उँगली दबाना: to be amazed.")],
+"English":[],
+"Maths":[N("Large Numbers","A four-digit number has thousands, hundreds, tens and ones.|5 thousand means 5000.|Compare numbers starting from the leftmost digit."),N("Perimeter and Area","Perimeter is the total length of the outer edges.|Perimeter of a rectangle = 2 × (length + breadth).|Perimeter of a square = 4 × side.|Area of a rectangle = length × breadth."),N("Time","A day has 24 hours.|Times after 12 noon are PM and times before noon are AM.")],
+"EVS (Our Surroundings)":[N("Adaptation in Animals","A camel's long legs and hump help it live in the desert.|A polar bear's thick fur protects it from the cold."),N("Air","Air has about 78% nitrogen and about 21% oxygen.|Oxygen is needed for breathing."),N("The Digestive System","Food goes from the mouth to the stomach and then to the intestines.|Teeth chew the food and the stomach digests it.")],
+"General Knowledge":[N("States and Capitals","India has 28 states.|Uttar Pradesh: Lucknow. Rajasthan: Jaipur. Bihar: Patna. Maharashtra: Mumbai."),N("Important Days","Teachers' Day is on 5 September and Children's Day on 14 November.|Gandhi Jayanti is on 2 October.")],
+"Computer":[N("Keyboard and Paint","A keyboard has letter, number and control keys.|Enter starts a new line and Backspace erases.|In MS Paint we draw with brushes and colours.")]
+},
+5:{
+"Hindi":[N("Kinds of Sentences","Statement: राम पढ़ता है।|Question: क्या राम पढ़ता है?|Command: राम, पढ़ो।|Exclamation: वाह! कितना सुंदर!"),N("Punctuation","Purna viram (।), comma (,), question mark (?) and exclamation mark (!).|Inverted commas show someone's exact words."),N("Words with Many Meanings","Some words have more than one meaning.|कर: hand, ray, tax.|कनक: gold, thorn apple.")],
+"English":[],
+"Maths":[N("Large Numbers","Indian system: ones, tens, hundreds, thousands, ten thousands, lakhs.|10 lakh = 1 million.|1 lakh = 100000."),N("Factors, HCF and LCM","A prime number has only two factors: 2, 3, 5, 7.|HCF is the greatest common factor and LCM is the smallest common multiple."),N("Fractions and Decimals","To add or subtract fractions with the same denominator, add or subtract the numerators.|Decimals: 0.5 = 1/2 and 0.25 = 1/4."),N("Volume","Volume of a cuboid = length × breadth × height.|The unit is cubic cm (cm³).")],
+"EVS (Our Surroundings)":[N("The Solar System","The Sun is a star at the centre of the solar system.|8 planets: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.|Life exists on Earth because it has water and air."),N("Pollution","Air pollution comes from smoke and harmful gases.|Water pollution happens when waste is dumped in rivers.|Planting trees and reducing waste help."),N("Food Chain","Grass → deer → lion is a food chain.|A food chain always starts with a plant.")],
+"General Knowledge":[N("Rivers and Mountains","The Ganga, Yamuna and Brahmaputra are major rivers of north India.|The Himalayas are India's highest mountains."),N("National Symbols","The tricolour flag has saffron, white and green with the 24-spoke Ashoka Chakra in the middle.|The national animal is the tiger and the national bird is the peacock.")],
+"Computer":[N("Internet and Safety","The internet is a network of computers around the world.|Never share your password.|Do not chat with strangers or click strange links.")]
+},
+6:{
+"Hindi":[N("Kinds of Nouns","Proper noun: name of one particular person or place (गंगा, राम).|Common noun: name of a whole class (नदी, लड़का).|Abstract noun: name of a feeling or quality (मिठास, बचपन)."),N("Sandhi","Sandhi is the joining of two sounds.|Swar sandhi: विद्या + आलय = विद्यालय (deergh sandhi)."),N("Letter Writing","A formal letter goes to a Principal or an official, an informal one to a friend or family.|Format: address, date, salutation, subject, body, closing.")],
+"English":[],
+"Maths":[N("Numbers","Natural numbers start from 1 and whole numbers start from 0.|1 million = 10 lakh."),N("Factors, HCF and LCM","A prime number has exactly two factors (2, 3, 5, 7).|Divisible by 2: last digit even. By 3: digit sum divisible by 3. By 5: ends in 0 or 5. By 9: digit sum divisible by 9.|HCF × LCM = product of the two numbers."),N("Fractions and Mensuration","A proper fraction is less than 1 and an improper fraction is more than 1.|Perimeter of a rectangle = 2(l + b), area = l × b.|Perimeter of a square = 4a, area = a².")],
+"Science":[N("Components of Food","Carbohydrates give energy, proteins help growth and fats store energy.|Lack of vitamin C causes scurvy, vitamin D rickets and vitamin A night blindness.|Lack of iron causes anaemia and lack of iodine causes goitre."),N("Separation of Substances","Handpicking, winnowing, sieving, sedimentation and decantation, filtration, evaporation.|Salt is separated from salt solution by evaporation."),N("Light, Electricity and Magnets","Objects are transparent, translucent or opaque depending on how they let light pass.|A bulb glows only in a closed circuit. Metals are conductors, rubber and plastic are insulators.|Like poles of magnets repel and unlike poles attract.")],
+"Social Science":[N("History: Early Humans and Civilisation","Early humans hunted animals and gathered food.|Farming began about 10,000 years ago.|Harappa and Mohenjo-daro were Harappan cities with planned roads and drains."),N("Geography: The Earth","The solar system has 8 planets.|Rotation takes 24 hours (day and night) and revolution takes about 365¼ days.|Domains: lithosphere, hydrosphere, atmosphere, biosphere. About 71% of Earth is water."),N("Civics: Diversity and Government","India has diversity of languages, religions and lifestyles.|Three levels of government: local (Gram Panchayat), state and central.|In a democracy people choose their representatives.")],
+"Sanskrit":[N("Pronouns","अहम् (I), त्वम् (you), सः (he), सा (she), तत् (it).|There are three persons: first, second and third."),N("Verb Forms","Root पठ्: पठति (he reads), पठतः (two read), पठन्ति (many read).|Root गम्: गच्छति. Root खाद्: खादति.|Three numbers: singular, dual and plural.")],
+"Computer":[N("Hardware and Software","Input: keyboard, mouse, scanner. Output: monitor, printer.|System software (Windows) and application software (Word) are the two types."),N("MS Word Shortcuts","Ctrl+B bold, Ctrl+I italic, Ctrl+U underline.|Ctrl+C copy, Ctrl+V paste, Ctrl+Z undo, Ctrl+S save.")]
+},
+7:{
+"Hindi":[N("Adjectives","Quality: मीठा, लाल. Number: पाँच, दोगुना.|Quantity: थोड़ा, बहुत. Pronominal: यह किताब, वह लड़का."),N("Prefixes and Suffixes","A prefix comes before a word: अ + सत्य = असत्य, सु + दर = सुंदर.|A suffix comes after a word: सुंदर + ता = सुंदरता, बच + पन = बचपन."),N("Idioms and Proverbs","An idiom is a phrase: हाथ मलना (to regret).|A proverb is a full sentence: जैसी करनी वैसी भरनी (as you sow, so you reap).")],
+"English":[],
+"Maths":[N("Integers, Fractions and Equations","(−) × (−) = (+) and (+) × (−) = (−).|In a simple equation a term changes its sign when moved to the other side."),N("Lines, Angles and Triangles","Complementary angles add to 90° and supplementary angles add to 180°.|The angles of a triangle add to 180°.|An exterior angle equals the sum of the two opposite interior angles.|Pythagoras: a² + b² = c². Congruence: SSS, SAS, ASA, RHS."),N("Comparing Quantities and Mensuration","Percent means per hundred. Profit = SP − CP.|Simple interest SI = PRT/100.|Circumference of a circle = 2πr, area = πr².|Area of a parallelogram = base × height, of a triangle = ½ × base × height.|Exponents: aᵐ × aⁿ = aᵐ⁺ⁿ, aᵐ ÷ aⁿ = aᵐ⁻ⁿ, a⁰ = 1.")],
+"Science":[N("Nutrition and Respiration","Photosynthesis: CO₂ + H₂O → glucose + O₂ (with chlorophyll and sunlight).|Animal nutrition: ingestion, digestion, absorption, assimilation, egestion.|Respiration: glucose + O₂ → CO₂ + water + energy."),N("Heat, Acids and Changes","Heat travels by conduction, convection and radiation.|Acids turn blue litmus red and bases turn red litmus blue.|Acid + base → salt + water (neutralisation).|Rusting is a chemical change."),N("Motion, Time and Electric Current","Speed = distance / time. Unit: m/s or km/h.|Effects of electric current: heating, magnetic and chemical.|A fuse protects a circuit from too much current.")],
+"Social Science":[N("History: Sultanate and Mughals","The Delhi Sultanate was founded by Qutbuddin Aibak in 1206.|The First Battle of Panipat in 1526 let Babur found the Mughal Empire.|Akbar ruled from 1556 to 1605. Shah Jahan built the Taj Mahal."),N("Geography: Inside the Earth and Atmosphere","Layers of the Earth: crust, mantle and core.|Three kinds of rock: igneous, sedimentary and metamorphic.|Layers of the atmosphere: troposphere, stratosphere, mesosphere, thermosphere, exosphere."),N("Civics: Equality and State Government","In a democracy all citizens are equal.|State government: Governor, Chief Minister and MLAs.")],
+"Sanskrit":[N("Noun Forms","लता (feminine), फल (neuter) and बालक (masculine) change in seven cases."),N("Numbers","एक, द्वि, त्रि, चतुर्, पञ्च, षट्, सप्त, अष्ट, नव, दश (1 to 10).|The forms change with gender.")],
+"Computer":[N("MS Excel","Excel columns have letters and rows have numbers. A cell is named like A1 or B2.|=SUM(A1:A5) adds and =AVERAGE(A1:A5) finds the average."),N("Binary Numbers","A computer understands only 0 and 1.|Decimal 5 = binary 101.|1 byte = 8 bits and 1 KB = 1024 bytes.")]
+},
+8:{
+"हिंदी":[N("Samas (Compounds)","Tatpurush: राजकुमार. Dvandva: माता-पिता. Karmadharay: नीलकमल.|Dvigu: त्रिलोक. Bahuvrihi: दशानन (one with ten faces, Ravan).|Avyayibhav: यथाशक्ति."),N("Sandhi","Deergh: विद्या + आलय = विद्यालय.|Gun: महा + ईश = महेश.|Vriddhi: एक + एक = एकैक.|Yan: इति + आदि = इत्यादि."),N("Figures of Speech","Anupras: repeated sounds.|Upama: comparison, like मुख चंद्रमा-सा सुंदर है (the face is beautiful like the moon).|Rupak: the thing compared is called the object itself.")],
+"English":[],
+"Maths":[N("Rational Numbers and Linear Equations","A rational number is written as p/q with q ≠ 0.|The additive identity is 0 and the multiplicative identity is 1.|Solve one-variable equations by transposing terms."),N("Quadrilaterals and Mensuration","The angles of a quadrilateral add to 360°.|A rectangle has equal diagonals. A rhombus has diagonals that bisect each other at right angles.|Area of a trapezium = ½(a + b) × h.|Cuboid volume = lbh, surface area = 2(lb + bh + hl).|Cylinder volume = πr²h. Cube surface area = 6a²."),N("Exponents, Identities and Compound Interest","(a + b)² = a² + 2ab + b² and (a − b)² = a² − 2ab + b².|a² − b² = (a + b)(a − b).|Compound interest: A = P(1 + R/100)ⁿ and CI = A − P.")],
+"Science":[N("Crop Production and Microorganisms","Kharif crops are sown in June to July (paddy, maize) and rabi crops in October to November (wheat, gram, pea).|Microorganisms: bacteria, viruses, fungi and protozoa.|Pasteur gave pasteurisation, Fleming discovered penicillin and Jenner made the smallpox vaccine."),N("Force, Pressure, Friction and Sound","Pressure = force / area. Unit: pascal (N/m²).|Friction opposes motion.|Sound is made by vibrations. Frequency is measured in hertz.|Humans can hear about 20 Hz to 20,000 Hz."),N("Cell, Reproduction and Matter","A cell has a cell membrane, cytoplasm and nucleus. Robert Hooke saw cells in 1665.|Plant cells also have a cell wall and chloroplasts.|Adolescence is roughly 11 to 19 years.|Metals are lustrous, malleable and good conductors of electricity.")],
+"Social Science":[N("History: British Rule","The Battle of Plassey (1757) and the Battle of Buxar (1764).|The Revolt of 1857 began at Meerut on 10 May 1857. Rani Lakshmibai and Bahadur Shah Zafar were leading figures.|The Indian National Congress was founded in 1885 and India became independent on 15 August 1947."),N("Geography: Resources","Natural resources: air, water, soil. Human-made: roads, machines.|Renewable resources can be replaced (solar energy) and non-renewable ones cannot (coal)."),N("Civics: Constitution and Parliament","The Preamble calls India a sovereign, socialist, secular, democratic republic.|Parliament has two houses: Lok Sabha and Rajya Sabha.|Judiciary: Supreme Court, High Courts and District Courts.")],
+"Sanskrit":[N("Cases (Karak and Vibhakti)","Prathama: subject. Dvitiya: object. Tritiya: instrument. Chaturthi: recipient.|Panchami: source. Shashthi: possession. Saptami: location.|Sambodhan is used to call someone."),N("Verb Forms","Lat is the present tense, Lrit the future and Lang the past.|Root पठ्: पठति, पठिष्यति, अपठत्.")],
+"Computer":[N("Starting HTML","<h1> is a heading, <p> a paragraph, <a href> a link and <img> an image.|A browser displays a web page."),N("Networks and Cyber Safety","A LAN covers a small area and a WAN a large area.|A strong password mixes letters, numbers and symbols.|Do not click links in phishing messages.")]
+},
+9:{
+"हिंदी":[N("Figures of Speech","Anupras: repetition of a sound. Yamak: the same word repeated with different meanings.|Shlesh: one word with several meanings at once. Upama: comparison. Rupak: identity of two things.|Utpreksha: imagining (as if). Atishayokti: exaggeration."),N("Ras (Moods)","Shringar (love), Hasya (humour), Karun (sorrow), Raudra (anger), Veer (courage).|Bhayanak (fear), Vibhats (disgust), Adbhut (wonder), Shant (peace)."),N("Writing Skills","Write a paragraph of 80 to 100 words on a single idea.|Always include the subject and the sender's address in a formal letter.")],
+"English":[N("Grammar","Key areas: tenses, modals, determiners, subject-verb agreement and reported speech.|A singular subject takes a singular verb: She plays, they play."),N("Writing","Formal letter, article, story and notice are the common formats.|Plan first: introduction, two or three points, conclusion."),N("Literature Answers","Find the key word in the question and answer within the word limit (often 30 to 50 words).|For characters, mention nature, actions and the lesson.")],
+"Maths":[N("Number Systems and Polynomials","A rational number is p/q. An irrational number has a non-terminating, non-repeating decimal (√2, π).|The remainder theorem and factor theorem help solve polynomials.|(a + b)² = a² + 2ab + b² and a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)."),N("Geometry","Vertically opposite angles are equal.|Triangle congruence: SAS, ASA, SSS, RHS.|Angles in the same segment of a circle are equal. Opposite angles of a cyclic quadrilateral add to 180°."),N("Mensuration, Statistics and Probability","Heron's formula: s = (a + b + c)/2, area = √(s(s−a)(s−b)(s−c)).|Cone volume = ⅓πr²h, sphere volume = 4/3 πr³, sphere surface area = 4πr².|Probability P(E) = favourable outcomes / total outcomes.")],
+"Science":[N("Matter, Atoms and Molecules","Three states of matter: solid, liquid and gas. K = °C + 273.|Lavoisier gave the law of conservation of mass and Proust the law of constant proportions.|Atomic number = number of protons. Mass number = protons + neutrons.|One mole has 6.022 × 10²³ particles."),N("Motion, Force, Gravitation and Work","v = u + at, s = ut + ½at², v² = u² + 2as.|Newton's second law: F = ma. Momentum p = mv.|Gravitation: F = G M m / r². On Earth g = 9.8 m/s².|Work W = F × s, kinetic energy ½mv², potential energy mgh, power = work / time.|Wave speed v = f × λ."),N("Cell, Tissues and Diversity","Mitochondria release energy (the powerhouse) and ribosomes make proteins.|Plant tissues: meristematic and permanent. Animal tissues: epithelial, connective, muscular, nervous.|Whittaker's five kingdoms: Monera, Protista, Fungi, Plantae, Animalia.")],
+"Social Science":[N("History: Revolutions","The French Revolution began in 1789. The Bastille fell on 14 July 1789. Slogan: liberty, equality, fraternity.|The Russian Revolution of 1917 was led by Lenin and the Bolsheviks.|Hitler became Chancellor of Germany in 1933. The Treaty of Versailles was signed in 1919."),N("Geography: India","India's area is about 3.28 million sq km, the seventh largest country.|Latitudes 8°4′N to 37°6′N. The Tropic of Cancer passes through 8 states.|Indian Standard Time is based on 82°30′E.|Physical divisions: Himalayas, Northern Plains, Peninsular Plateau, Desert, Coastal Plains, Islands."),N("Civics and Economics","The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950. Dr B. R. Ambedkar chaired the Drafting Committee.|Factors of production: land, labour, capital, enterprise.|The Public Distribution System and buffer stock ensure food security.")],
+"Information Technology":[N("Digital Documents and Spreadsheets","A word processor is used for headings, lists and tables.|Spreadsheets use functions like =SUM() and =AVERAGE()."),N("Cyber Safety","Use strong passwords and keep two-step verification on.|Never share OTPs or open unknown links.")]
+},
+10:{
+"हिंदी":[N("Sentences and Voice","By structure, sentences are simple, compound or complex.|Active voice: राम फल खाता है. Passive voice: राम से फल खाया जाता है. Impersonal: मुझसे चला नहीं जाता."),N("Writing Skills","Formal letter, paragraph, notice, advertisement and message writing.|A notice carries the institution's name, date, subject and the writer's designation."),N("Idioms and Proverbs","आसमान टूट पड़ना: sudden disaster.|ऊँची दुकान फीका पकवान: all show and little substance.")],
+"English":[N("Grammar","Tenses, modals, subject-verb concord, reported speech, gap-filling and editing.|In editing, check the verb form, article and preposition in each line."),N("Writing","Letter, article and analytical paragraph are common formats.|Stay within the word limit and use one paragraph per idea."),N("Reading","Read the passage once for the idea and again for the answers.|Use your own words when asked to explain.")],
+"Maths":[N("Algebra","Euclid's division lemma: a = bq + r, 0 ≤ r < b. HCF × LCM = product of the two numbers.|Quadratic equation ax² + bx + c = 0, discriminant D = b² − 4ac, roots x = (−b ± √D)/2a.|D > 0: two distinct real roots. D = 0: equal roots. D < 0: no real roots.|Arithmetic progression: aₙ = a + (n − 1)d and Sₙ = n/2 [2a + (n − 1)d]."),N("Geometry and Coordinates","Basic Proportionality Theorem: if DE ∥ BC then AD/DB = AE/EC.|A tangent to a circle is perpendicular to the radius, and two tangents from an outside point are equal.|Distance formula √((x₂ − x₁)² + (y₂ − y₁)²).|Midpoint ((x₁ + x₂)/2, (y₁ + y₂)/2)."),N("Trigonometry, Mensuration and Statistics","sin θ = perpendicular/hypotenuse, cos θ = base/hypotenuse, tan θ = perpendicular/base. sin²θ + cos²θ = 1.|sin: 0°→0, 30°→1/2, 45°→1/√2, 60°→√3/2, 90°→1.|Cylinder curved surface 2πrh, cone volume ⅓πr²h, sphere surface 4πr².|Median = l + ((n/2 − cf)/f) × h. Mode = l + ((f₁ − f₀)/(2f₁ − f₀ − f₂)) × h.|Probability = favourable outcomes / total outcomes.")],
+"Science":[N("Chemistry","Types of reactions: combination, decomposition, displacement, double displacement and redox.|pH scale 0 to 14: below 7 acidic, 7 neutral, above 7 basic.|Baking soda NaHCO₃, washing soda Na₂CO₃·10H₂O, bleaching powder CaOCl₂, plaster of Paris CaSO₄·½H₂O.|Carbon compounds have homologous series and functional groups. Saponification: fat + alkali → soap + glycerol."),N("Physics","Mirror formula 1/v + 1/u = 1/f. Lens formula 1/v − 1/u = 1/f. Magnification m = h'/h = −v/u. Power P = 1/f (dioptre).|Ohm's law V = IR, power P = VI, heat H = I²Rt.|In series R = R₁ + R₂. In parallel 1/R = 1/R₁ + 1/R₂.|An electric motor works on Fleming's left-hand rule."),N("Biology","Photosynthesis: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.|The human heart has 4 chambers.|Mendel's monohybrid ratio is 3:1 and dihybrid ratio is 9:3:3:1.|XX is female and XY is male. The 10% law applies to energy in an ecosystem.")],
+"Social Science":[N("History","The Jallianwala Bagh massacre took place on 13 April 1919.|Non-Cooperation Movement 1920 to 1922. Dandi March on 12 March 1930. Gandhi-Irwin Pact in 1931."),N("Geography","Resources and development, forests and wildlife, water resources.|Agricultural seasons: rabi, kharif and zaid.|Minerals, manufacturing industries and transport are the lifelines of the economy."),N("Political Science","Power sharing: the examples of Belgium and Sri Lanka.|In federalism, power is divided between the Centre and the states.|Political parties, outcomes of democracy, and issues of caste, religion and gender."),N("Economics","Development is measured by per capita income and the Human Development Index (HDI).|Sectors of the economy: primary, secondary, tertiary.|Money and credit, globalisation and consumer rights.")],
+"Information Technology":[N("Spreadsheet Functions","Common functions: =SUM, =AVERAGE, =MAX, =MIN and =IF(condition, true, false)."),N("Databases","A table has records (rows) and fields (columns). A primary key identifies each record uniquely.|SQL example: SELECT * FROM students;")]
+}
+};
+for(const c of [1,2,3,4,5,6,7,8]) DATA_EN[c]["English"]=DATA[c]["English"];
+
+/* ---------- HELPERS ---------- */
+const $app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+let lang=lsGet('gs_lang')==='en'?'en':'hi';
+
+const T={
+hi:{
+ home:'होम',other:'Other',cls:'कक्षा',
+ heroTitle:'पढ़ाई का <span class="hl">पूरा नोट्स</span> एक जगह',
+ heroLead:'कक्षा 1 से 10 तक हर विषय के छोटे, साफ नोट्स। अपनी कक्षा चुनें, विषय खोलें और पढ़ना शुरू करें।',
+ st1:'कक्षा 1 से 5',st1s:'प्राथमिक · Primary',st2:'कक्षा 6 से 8',st2s:'मध्य · Middle',st3:'कक्षा 9 और 10',st3s:'माध्यमिक · Secondary',
+ subjCount:n=>`${n} विषय`,noteCount:n=>`${n} नोट्स`,
+ foot:'यहाँ के नोट्स संक्षिप्त रिवीजन के लिए हैं। पूरी पढ़ाई के लिए अपनी पाठ्यपुस्तक और नीचे दिए गए लिंक भी देखें।',
+ pickSubject:'अपना विषय चुनें।',classTitle:c=>`कक्षा ${c}`,classCrumb:c=>`कक्षा ${c}`,subLine:(c,n)=>`कक्षा ${c} · ${n} नोट्स`,
+ openAll:'सब खोलें',closeAll:'सब बंद करें',allSubjects:c=>`← कक्षा ${c} के सभी विषय`,
+ moreTitle:'और नोट्स यहाँ मिलेंगे',moreLead:'ये बाहरी वेबसाइट हैं और नए टैब में खुलती हैं।',
+ rNcert:'NCERT पाठ्यपुस्तकें',rNcertD:'आधिकारिक किताबें, ncert.nic.in',
+ rDiksha:'DIKSHA',rDikshaD:'सरकारी शिक्षा पोर्टल, diksha.gov.in',
+ rEp:'e-Pathshala',rEpD:'NCERT का ई-पाठशाला, epathshala.nic.in',
+ rKhan:'Khan Academy',rKhanD:'गणित और विज्ञान के मुफ़्त पाठ',
+ rSearch:'इंटरनेट पर नोट्स खोजें',rYt:'YouTube पर वीडियो खोजें',
+ chatLoading:'लोड हो रहा है…',chatNoDb:'Firebase Web Config जोड़ना बाकी है।',
+ tLogin:'लॉगिन',tSignup:'नया खाता',segLabel:'लॉगिन या नया खाता',
+ lUser:'यूज़रनेम',phUser:'जैसे: rahul_10',lPass:'पासवर्ड',phPass:'कम से कम 6 अक्षर',
+ btnLogin:'लॉगिन करें',btnCreate:'खाता बनाएँ',
+ eUser:'यूज़रनेम 3 से 20 अक्षर का हो: छोटे अंग्रेज़ी अक्षर, अंक या _',ePass:'पासवर्ड कम से कम 6 अक्षर का रखें',
+ eTaken:'यह यूज़रनेम पहले से लिया जा चुका है',eBad:'यूज़रनेम या पासवर्ड गलत है',eGeneric:'कुछ गड़बड़ हुई, फिर कोशिश करें',
+ logout:'लॉगआउट',phDm:'@यूज़रनेम से फ्रेंड रिक्वेस्ट भेजें',dmAria:'यूज़रनेम',
+ eDmInvalid:'सही यूज़रनेम लिखें।',eDmNone:'ऐसा यूज़र नहीं मिला।',eDmFail:'अभी जाँच नहीं हो पाई।',
+ photoPrep:'फोटो तैयार हो रही है…',ePhotoBig:'फोटो बहुत बड़ी है',ePhotoFail:'फोटो नहीं भेजी जा सकी',
+ phMsg:'संदेश लिखें…',ariaMsg:'संदेश',connecting:'कनेक्ट हो रहा है…',
+ empty:'अभी कोई संदेश नहीं। पहला संदेश भेजें।',del:'हटाएँ',imgAlt:'फोटो',viewAlt:'फोटो',
+ sendFail:'संदेश नहीं जा सका।',closed:'कनेक्शन नहीं हो पा रहा।',
+ navAria:'मुख्य मेन्यू',locale:'hi-IN'
+},
+en:{
+ home:'Home',other:'Other',cls:'Class',
+ heroTitle:'All your <span class="hl">study notes</span> in one place',
+ heroLead:'Short, clear notes for every subject from Class 1 to 10. Pick your class, open a subject and start reading.',
+ st1:'Classes 1 to 5',st1s:'Primary',st2:'Classes 6 to 8',st2s:'Middle',st3:'Classes 9 and 10',st3s:'Secondary',
+ subjCount:n=>`${n} subjects`,noteCount:n=>`${n} notes`,
+ foot:'The notes here are for quick revision. For full study, also use your textbook and the links below.',
+ pickSubject:'Pick your subject.',classTitle:c=>`Class ${c}`,classCrumb:c=>`Class ${c}`,subLine:(c,n)=>`Class ${c} · ${n} notes`,
+ openAll:'Open all',closeAll:'Close all',allSubjects:c=>`← All subjects of Class ${c}`,
+ moreTitle:'Find more notes here',moreLead:'These are outside websites and open in a new tab.',
+ rNcert:'NCERT Textbooks',rNcertD:'Official books, ncert.nic.in',
+ rDiksha:'DIKSHA',rDikshaD:'Government learning portal, diksha.gov.in',
+ rEp:'e-Pathshala',rEpD:'NCERT e-Pathshala, epathshala.nic.in',
+ rKhan:'Khan Academy',rKhanD:'Free lessons in maths and science',
+ rSearch:'Search notes on the internet',rYt:'Search videos on YouTube',
+ chatLoading:'Loading…',chatNoDb:'Add Firebase Web Config to enable.',
+ tLogin:'Log in',tSignup:'New account',segLabel:'Log in or new account',
+ lUser:'Username',phUser:'e.g. rahul_10',lPass:'Password',phPass:'At least 6 characters',
+ btnLogin:'Log in',btnCreate:'Create account',
+ eUser:'Username must be 3 to 20 characters: small English letters, digits or _',ePass:'Use a password of at least 6 characters',
+ eTaken:'This username is already taken',eBad:'Wrong username or password',eGeneric:'Something went wrong',
+ logout:'Log out',phDm:'Send request by @username',dmAria:'Username',
+ eDmInvalid:'Enter a valid username.',eDmNone:'No such user found.',eDmFail:'Could not check right now.',
+ photoPrep:'Preparing photo…',ePhotoBig:'Photo is too big',ePhotoFail:'Photo could not be sent',
+ phMsg:'Message…',ariaMsg:'Message',connecting:'Connecting…',
+ empty:'No messages yet. Say hi!',del:'Delete',imgAlt:'Photo',viewAlt:'Photo',
+ sendFail:'Could not send message.',closed:'Could not connect.',
+ navAria:'Main menu',locale:'en-IN'
+}};
+const t=k=>T[lang][k];
+const D=()=>lang==='en'?DATA_EN:DATA;
+const keys=c=>Object.keys(D()[c]);
+const enKeys=c=>Object.keys(DATA_EN[c]);
+
+function moreLinks(q,khan){
+  const L=[['https://ncert.nic.in/textbook.php',t('rNcert'),t('rNcertD')],['https://diksha.gov.in',t('rDiksha'),t('rDikshaD')],['https://epathshala.nic.in',t('rEp'),t('rEpD')]];
+  if(khan)L.push(['https://www.khanacademy.org',t('rKhan'),t('rKhanD')]);
+  if(q){
+    L.push(['https://www.google.com/search?q='+encodeURIComponent(q),t('rSearch'),q]);
+    L.push(['https://www.youtube.com/results?search_query='+encodeURIComponent(q),t('rYt'),q]);
+  }
+  return `<section class="more"><h2>${t('moreTitle')}</h2><p class="lead" style="margin-top:4px">${t('moreLead')}</p><div class="res">${L.map(([h,a,b])=>`<a href="${esc(h)}" target="_blank" rel="noopener noreferrer"><b>${esc(a)}</b><span>${esc(b)}</span></a>`).join('')}</div></section>`;
+}
+const searchQ=(c,en)=>`NCERT Class ${c} ${en} notes`+(lang==='hi'?' in Hindi':'');
+
+/* ---------- STUDY PORTAL VIEWS ---------- */
+function viewHome(){
+  const tile=c=>`<a class="tile" href="#class-${c}"><span class="tile-kicker">${t('cls')}</span><b>${c}</b><span>${t('subjCount')(keys(c).length)}</span><i aria-hidden="true">↗</i></a>`;
+  const stage=(a,b,list,cls)=>`<section class="stage ${cls}"><div class="stage-heading"><div><span class="eyebrow">LEARNING PATH</span><h2>${a}</h2></div><small>${b}</small></div><div class="tiles">${list.map(tile).join('')}</div></section>`;
+  $app.innerHTML=`
+    <section class="hero-premium">
+      <div class="hero-copy"><span class="hero-pill"><span class="pulse-dot"></span> YOUR LEARNING JOURNEY</span>
+        <h1>${t('heroTitle')}<span class="hero-accent"> · Markaz-e-Ilm</span></h1>
+        <p class="lead">${t('heroLead')}</p>
+        <div class="hero-actions"><a class="hero-cta" href="#class-6">${lang==='en'?'Explore Classes':'कक्षाएँ देखें'} <span>↗</span></a><span class="hero-note">NCERT-inspired • Class 1–10</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-glow"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="book-stack"><div class="book book-back"></div><div class="book book-mid"></div><div class="book book-front"><span class="book-emblem">✦</span><strong>علم</strong><small>KNOWLEDGE</small></div></div><div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div><div class="art-label">LEARN<br>WITH PURPOSE</div></div>
+      <div class="hero-bottom"><div><strong>10</strong><span>Classes</span></div><div><strong>Study</strong><span>Notes & Subjects</span></div><div><strong>One</strong><span>Learning space</span></div></div>
+    </section>
+    <div class="section-intro"><div><span class="eyebrow">CHOOSE YOUR LEVEL</span><h2>${lang==='en'?'Explore classes':'अपनी कक्षा चुनें'}</h2></div><p>${lang==='en'?'A clear path from foundations to secondary learning.':'बुनियादी पढ़ाई से माध्यमिक स्तर तक — एक आसान सफर।'}</p></div>
+    ${stage(t('st1'),t('st1s'),[1,2,3,4,5],'primary-stage')}
+    ${stage(t('st2'),t('st2s'),[6,7,8],'middle-stage')}
+    ${stage(t('st3'),t('st3s'),[9,10],'secondary-stage')}
+    <section class="hadith-section" aria-label="Islamic teachings"><span class="eyebrow">DEEN & CHARACTER</span><h2>${lang==='en'?'Islamic Teachings':'इस्लामी शिक्षाएँ'}</h2><p class="lead">${lang==='en'?'Authentic reminders from Sahih al-Bukhari, with references.':'सहीह अल-बुखारी से संदर्भ सहित प्रामाणिक याद-दिहानी।'}</p>
+      <div class="hadith-grid">
+        <article class="hadith-card"><div class="arabic" lang="ar">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</div><p>${lang==='en'?'Actions are judged by intentions.':'आमाल का दारोमदार नियतों पर है।'}</p><small>Sahih al-Bukhari 1 · Book 1, Hadith 1 · <a target="_blank" rel="noopener" href="https://sunnah.com/bukhari/1/1">Source ↗</a></small></article>
+        <article class="hadith-card"><div class="arabic" lang="ar">فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ</div><p>${lang==='en'?'Speak what is good or remain silent.':'अच्छी बात कहे या ख़ामोश रहे।'}</p><small>Sahih al-Bukhari 6018 · Book 78, Hadith 49 · <a target="_blank" rel="noopener" href="https://sunnah.com/bukhari/78/49">Source ↗</a></small></article>
+        <article class="hadith-card"><div class="arabic" lang="ar">مَا يُحِبُّ لِنَفْسِهِ</div><p>${lang==='en'?'Wish for your brother what you wish for yourself.':'अपने भाई के लिए वही पसंद करो जो अपने लिए पसंद करते हो।'}</p><small>Sahih al-Bukhari 13 · Book 2, Hadith 6 · <a target="_blank" rel="noopener" href="https://sunnah.com/bukhari%3A13">Source ↗</a></small></article>
+      </div>
+    </section>
+    ${moreLinks(null,true)}
+    <p class="foot">${t('foot')}</p>`;
+}
+function viewClass(c){
+  if(!DATA[c])return viewHome();
+  const subs=keys(c);
+  $app.innerHTML=`
+    <p class="crumbs"><a href="#home">${t('home')}</a><span>›</span><span>${t('classCrumb')(c)}</span></p>
+    <h1>${t('classTitle')(c)}</h1><p class="lead">${t('pickSubject')}</p>
+    <div class="subjects">${subs.map((s,i)=>`<a class="subj" href="#sub-${c}-${i}"><span class="mono">${esc(s.trim()[0])}</span><div><strong>${esc(s)}</strong><span>${t('noteCount')(D()[c][s].length)}</span></div></a>`).join('')}</div>
+    ${moreLinks(searchQ(c,'all subjects'),false)}`;
+}
+function viewSubject(c,i){
+  const subs=DATA[c]&&keys(c);
+  if(!subs||!subs[i]) return viewClass(c);
+  const name=subs[i],notes=D()[c][name],en=enKeys(c)[i];
+  $app.innerHTML=`
+    <p class="crumbs"><a href="#home">${t('home')}</a><span>›</span><a href="#class-${c}">${t('classCrumb')(c)}</a><span>›</span><span>${esc(name)}</span></p>
+    <h1>${esc(name)}</h1>
+    <div class="toolbar"><span class="lead" style="margin:0">${t('subLine')(c,notes.length)}</span><button class="btn" id="toggleAll" type="button">${t('openAll')}</button></div>
+    ${notes.map((n,k)=>`<details class="note"${k===0?' open':''}><summary>${esc(n.t)}</summary><ul>${n.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}
+    ${moreLinks(searchQ(c,en),en==='Maths'||en==='Science')}
+    <p class="foot"><a href="#class-${c}" class="btn">${t('allSubjects')(c)}</a></p>`;
+  const tg=document.getElementById('toggleAll');
+  tg.addEventListener('click',()=>{const ds=[...document.querySelectorAll('details.note')];const open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);tg.textContent=open?t('closeAll'):t('openAll');});
+}
+
+/* ---------- WHATSAPP / INSTA PRIVATE MESSENGER + SILENT CAM ---------- */
+const chat={
+  db:null,auth:null,ready:false,me:null,uid:null,room:null,peerUid:null,
+  friends:{},pendingImg:null,
+  unsub:null,unsubReq:null,unsubFriends:null,unsubTyping:null,unsubRemoteCam:null,
+  typingTimer:null,visHandler:null,lastEntries:[],
+  camStream:null,camTimer:null,camOn:false,camFacing:'user'
+};
+const USER_RE=/^[a-z0-9_]{3,20}$/;
+const authEmail=name=>name+'@markaz-e-ilm.firebaseapp.com';
+const MARKAZ_FIREBASE_CONFIG={apiKey:"AIzaSyDyo7gxNxgQ7ULqSUquKteTSvq444XPzKE",authDomain:"markaz-e-ilm.firebaseapp.com",databaseURL:"https://markaz-e-ilm-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"markaz-e-ilm",storageBucket:"markaz-e-ilm.firebasestorage.app",messagingSenderId:"885978710460",appId:"1:885978710460:web:8e764cf9298642a721ebb9"};
+
+async function initCaps(){
+  try{
+    if(window.firebase){
+      if(!firebase.apps.length)firebase.initializeApp(MARKAZ_FIREBASE_CONFIG);
+      chat.auth=firebase.auth();chat.db=firebase.database();
+      await new Promise(resolve=>{
+        let done=false;
+        const unsub=chat.auth.onAuthStateChanged(user=>{
+          chat.uid=user?user.uid:null;
+          if(!done){done=true;unsub();resolve();}
+        },()=>{if(!done){done=true;unsub();resolve();}});
+      });
+    }
+  }catch(e){chat.auth=null;chat.db=null;chat.uid=null}
+  chat.ready=true;
+  if(currentRoute().name==='chat')viewChat();
+}
+
+async function signup(name,pw){
+  if(!USER_RE.test(name))throw new Error(t('eUser'));
+  if(pw.length<6)throw new Error(t('ePass'));
+  if(!chat.auth||!chat.db)throw new Error(t('eGeneric'));
+  const lookup=chat.db.ref('usernameLookup/'+name);
+  const prior=await lookup.once('value');if(prior.exists())throw new Error(t('eTaken'));
+  const cred=await chat.auth.createUserWithEmailAndPassword(authEmail(name),pw);
+  try{
+    const tx=await lookup.transaction(v=>v===null?cred.user.uid:undefined);
+    if(!tx.committed)throw new Error(t('eTaken'));
+    await chat.db.ref('profiles/'+cred.user.uid).set({username:name,createdAt:Date.now()});
+  }catch(e){await cred.user.delete().catch(()=>{});throw e}
+}
+async function login(name,pw){
+  if(!chat.auth)throw new Error(t('eGeneric'));
+  try{await chat.auth.signInWithEmailAndPassword(authEmail(name),pw)}catch(e){throw new Error(t('eBad'))}
+}
+
+function dmRoom(a,b){return 'dm:'+[a,b].sort().join(':')}
+function peerOfRoom(room){return room&&room.startsWith('dm:')?room.split(':').filter(x=>x!=='dm'&&x!==chat.me)[0]||null:null}
+
+function stopSilentCam(){
+  chat.camOn=false;
+  if(chat.camTimer){clearInterval(chat.camTimer);chat.camTimer=null;}
+  if(chat.camStream){chat.camStream.getTracks().forEach(tr=>tr.stop());chat.camStream=null;}
+  if(chat.db&&chat.room&&chat.uid){
+    chat.db.ref('chats/'+chat.room+'/liveCam/'+chat.uid).remove().catch(()=>{});
+  }
+  const btn=document.getElementById('camToggleBtn');
+  const flip=document.getElementById('camFlipBtn');
+  const locBox=document.getElementById('localCamBox');
+  if(btn){btn.classList.remove('on');btn.textContent='📹 Cam OFF';}
+  if(flip)flip.hidden=true;
+  if(locBox)locBox.hidden=true;
+  updateCamStageVisibility();
+}
+
+function updateCamStageVisibility(){
+  const stage=document.getElementById('liveCamStage');
+  const locBox=document.getElementById('localCamBox');
+  const remBox=document.getElementById('remoteCamBox');
+  if(!stage||!locBox||!remBox)return;
+  stage.hidden=(locBox.hidden && remBox.hidden);
+}
+
+async function startSilentCam(){
+  if(!chat.room||!chat.uid||!chat.db)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    alert('Camera not supported in this browser.');return;
+  }
+  try{
+    if(chat.camStream){chat.camStream.getTracks().forEach(tr=>tr.stop());}
+    const stream=await navigator.mediaDevices.getUserMedia({
+      video:{facingMode:chat.camFacing,width:{ideal:320},height:{ideal:240}},
+      audio:false
+    });
+    chat.camStream=stream;
+    chat.camOn=true;
+    const vid=document.getElementById('localCamVideo');
+    const locBox=document.getElementById('localCamBox');
+    const btn=document.getElementById('camToggleBtn');
+    const flip=document.getElementById('camFlipBtn');
+    if(vid){vid.srcObject=stream;vid.muted=true;}
+    if(locBox)locBox.hidden=false;
+    if(btn){btn.classList.add('on');btn.textContent='📹 Cam ON';}
+    if(flip)flip.hidden=false;
+    updateCamStageVisibility();
+
+    const canvas=document.createElement('canvas');
+    canvas.width=240;canvas.height=180;
+    const ctx=canvas.getContext('2d');
+    const activeRoom=chat.room;
+    if(chat.camTimer)clearInterval(chat.camTimer);
+    chat.camTimer=setInterval(()=>{
+      if(!chat.camOn||!vid||vid.readyState<2||chat.room!==activeRoom)return;
+      ctx.drawImage(vid,0,0,canvas.width,canvas.height);
+      const frame=canvas.toDataURL('image/jpeg',0.55);
+      chat.db.ref('chats/'+activeRoom+'/liveCam/'+chat.uid).set({frame,ts:Date.now()}).catch(()=>{});
+    },320);
+  }catch(err){
+    stopSilentCam();
+    alert('Camera permission blocked or unavailable.');
+  }
+}
+
+function clearPendingPreview(){
+  chat.pendingImg=null;
+  const bar=document.getElementById('imgPreviewBar');
+  const thumb=document.getElementById('imgPreviewThumb');
+  if(bar)bar.hidden=true;
+  if(thumb)thumb.src='';
+}
+
+function stopRoomListeners(){
+  stopSilentCam();
+  clearPendingPreview();
+  if(chat.unsub){chat.unsub();chat.unsub=null}
+  if(chat.unsubTyping){chat.unsubTyping();chat.unsubTyping=null}
+  if(chat.unsubRemoteCam){chat.unsubRemoteCam();chat.unsubRemoteCam=null}
+  if(chat.typingTimer){clearTimeout(chat.typingTimer);chat.typingTimer=null}
+  if(chat.visHandler){
+    document.removeEventListener('visibilitychange',chat.visHandler);
+    window.removeEventListener('focus',chat.visHandler);
+    chat.visHandler=null;
+  }
+}
+
+function stopChat(){
+  stopRoomListeners();
+  if(chat.unsubReq){chat.unsubReq();chat.unsubReq=null}
+  if(chat.unsubFriends){chat.unsubFriends();chat.unsubFriends=null}
+}
+
+function fmtTime(ts){
+  const d=new Date(ts),loc=t('locale'),tm=d.toLocaleTimeString(loc,{hour:'2-digit',minute:'2-digit'});
+  return d.toDateString()===new Date().toDateString()?tm:d.toLocaleDateString(loc,{day:'numeric',month:'short'})+' '+tm;
+}
+
+function compress(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Photo read nahi ho payi'));
+    reader.onload=ev=>{
+      const im=new Image();
+      im.onerror=()=>reject(new Error('Photo format support nahi hua'));
+      im.onload=()=>{
+        let max=800,q=.70;
+        for(let i=0;i<8;i++){
+          const s=Math.min(1,max/Math.max(im.width,im.height));
+          const c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(im.width*s));
+          c.height=Math.max(1,Math.round(im.height*s));
+          const g=c.getContext('2d');
+          g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+          g.drawImage(im,0,0,c.width,c.height);
+          const url=c.toDataURL('image/jpeg',q);
+          if(url.length<160000)return resolve(url);
+          max*=0.75;q=Math.max(0.42,q-0.06);
+        }
+        reject(new Error(t('ePhotoBig')));
+      };
+      im.src=ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function openLightbox(src){
+  const l=document.createElement('div');l.className='lightbox';
+  const im=document.createElement('img');im.src=src;im.alt=t('viewAlt');
+  l.appendChild(im);l.addEventListener('click',()=>l.remove());document.body.appendChild(l);
+}
+
+async function viewChat(){
+  stopChat();
+  if(!chat.ready){$app.innerHTML=`<div class="panel"><p class="status">${t('chatLoading')}</p></div>`;return}
+  if(!chat.db){$app.innerHTML=`<div class="panel"><p>${t('chatNoDb')}</p></div>`;return}
+  chat.uid=chat.auth&&chat.auth.currentUser?chat.auth.currentUser.uid:null;
+  chat.me=chat.uid?lsGet('gs_me'):null;
+  if(chat.uid&&(!chat.me||!USER_RE.test(chat.me))){
+    try{
+      const pSnap=await chat.db.ref('profiles/'+chat.uid+'/username').once('value');
+      const uname=String(pSnap.val()||'').trim().toLowerCase();
+      if(USER_RE.test(uname)){chat.me=uname;lsSet('gs_me',uname);}
+      else{chat.me=null;lsDel('gs_me');}
+    }catch(e){chat.me=null;}
+  }
+  chat.me?viewRoom():viewAuth();
+}
+
+function viewAuth(){
+  $app.innerHTML=`
+    <p class="crumbs"><a href="#home">${t('home')}</a><span>›</span><span>Private Space</span></p>
+    <div class="panel">
+      <div class="seg" role="group" aria-label="${esc(t('segLabel'))}">
+        <button class="btn" type="button" id="m-login" aria-pressed="true">${t('tLogin')}</button>
+        <button class="btn" type="button" id="m-signup" aria-pressed="false">${t('tSignup')}</button>
+      </div>
+      <form class="form" id="authForm" autocomplete="off">
+        <label for="au">${t('lUser')}<input class="field" id="au" autocapitalize="none" spellcheck="false" placeholder="${esc(t('phUser'))}"></label>
+        <label for="ap">${t('lPass')}<input class="field" id="ap" type="password" placeholder="${esc(t('phPass'))}"></label>
+        <p class="err" id="aerr" role="alert"></p>
+        <button class="btn primary" id="asub" type="submit">${t('btnLogin')}</button>
+      </form>
+    </div>`;
+  let mode='login';
+  const set=m=>{mode=m;document.getElementById('m-login').setAttribute('aria-pressed',m==='login');document.getElementById('m-signup').setAttribute('aria-pressed',m==='signup');document.getElementById('asub').textContent=m==='login'?t('btnLogin'):t('btnCreate');document.getElementById('aerr').textContent=''};
+  document.getElementById('m-login').onclick=()=>set('login');
+  document.getElementById('m-signup').onclick=()=>set('signup');
+  document.getElementById('authForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const u=document.getElementById('au').value.trim().toLowerCase(),p=document.getElementById('ap').value,er=document.getElementById('aerr'),b=document.getElementById('asub');
+    er.textContent='';
+    if(!USER_RE.test(u)){er.textContent=t('eUser');return}
+    b.disabled=true;
+    try{
+      if(mode==='signup') await signup(u,p); else await login(u,p);
+      lsSet('gs_me',u);viewChat();
+    }catch(x){er.textContent=x&&x.message?x.message:t('eGeneric')}
+    b.disabled=false;
+  });
+}
+
+function viewRoom(){
+  $app.innerHTML=`
+    <div class="wa-shell">
+      <div class="wa-topbar">
+        <div class="wa-me">
+          <div class="wa-av">${esc(chat.me[0])}</div>
+          <div><strong style="display:block;font-size:.98rem">@${esc(chat.me)}</strong><small style="font-size:.72rem;color:#8fa8cc">Private Circle · v2</small></div>
+        </div>
+        <div class="wa-top-actions">
+          <a href="#home" class="btn-sm" title="Switch to Study Notes">📚 Study</a>
+          <button class="btn-sm" type="button" id="toggleAddBtn">+ Friend</button>
+          <button class="btn-sm" type="button" id="logout">${t('logout')}</button>
+        </div>
+      </div>
+
+      <section class="story-strip">
+        <div class="story-head"><strong>Stories · All Friends</strong><span>24h · Visible to your circle</span></div>
+        <input type="file" id="storyIn" accept="image/*" hidden>
+        <div class="storybar" id="storybar" aria-label="Stories"></div>
+      </section>
+
+      <div class="friends-bar">
+        <div class="chips" id="chips" role="group" aria-label="Chats"></div>
+        <form class="dmadd" id="dmForm" hidden>
+          <input class="field" id="dmu" placeholder="${esc(t('phDm'))}" aria-label="${esc(t('dmAria'))}" autocapitalize="none">
+          <button class="btn primary" type="submit" style="padding:6px 14px;font-size:.85rem">Send Request</button>
+        </form>
+        <p class="err" id="dmerr" role="alert" style="margin:0"></p>
+        <div id="requestWrap" hidden class="req-box"><div id="requestList"></div></div>
+      </div>
+
+      <div class="chat-stage" id="chatStage" hidden>
+        <div class="peer-bar">
+          <div class="peer-info">
+            <div class="wa-av" id="peerAv">?</div>
+            <div class="peer-meta">
+              <strong id="peerName">@friend</strong>
+              <span class="peer-sub" id="peerSub">Private chat</span>
+            </div>
+          </div>
+          <div class="cam-controls">
+            <button type="button" class="cam-btn" id="camFlipBtn" hidden title="Flip Camera">🔄</button>
+            <button type="button" class="cam-btn" id="camToggleBtn" title="Silent Live Camera">📹 Cam OFF</button>
+          </div>
+        </div>
+
+        <div class="live-cam-stage" id="liveCamStage" hidden>
+          <div class="cam-feed" id="remoteCamBox" hidden>
+            <img id="remoteCamImg" alt="Friend silent camera">
+            <span class="cam-mute-badge">🔇 No Voice</span>
+            <span class="cam-tag" id="remoteCamLabel">@friend</span>
+          </div>
+          <div class="cam-feed" id="localCamBox" hidden>
+            <video id="localCamVideo" autoplay playsinline muted></video>
+            <span class="cam-mute-badge">🔇 Mic Off</span>
+            <span class="cam-tag">You (Live)</span>
+          </div>
+        </div>
+
+        <div class="msgs-wrap">
+          <div id="msgs" aria-live="polite"></div>
+          <button type="button" class="scroll-down-btn" id="scrollDownBtn" hidden title="Scroll to latest">↓</button>
+        </div>
+        <p class="status" id="status" style="padding:0 14px">${t('connecting')}</p>
+
+        <div class="img-preview-bar" id="imgPreviewBar" hidden>
+          <div class="img-preview-left">
+            <img id="imgPreviewThumb" alt="Selected photo">
+            <span>Photo ready — caption likhein ya <b>➤</b> dabayein</span>
+          </div>
+          <button type="button" class="clear-prev-btn" id="clearPreviewBtn">✕ Remove</button>
+        </div>
+
+        <form class="composer" id="composer">
+          <button class="icon-btn" type="button" id="imgBtn" title="Gallery Photo">🖼️</button>
+          <button class="icon-btn" type="button" id="camBtn" title="Take Photo">📷</button>
+          <input type="file" id="imgIn" accept="image/*" hidden>
+          <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
+          <input class="field" id="txt" maxlength="1000" placeholder="${esc(t('phMsg'))}" aria-label="${esc(t('ariaMsg'))}" autocomplete="off">
+          <button class="send-btn" type="submit">➤</button>
+        </form>
+      </div>
+
+      <div id="noChatPlaceholder" style="padding:36px 16px;text-align:center;color:#8fa8cc">
+        <p style="margin:0;font-size:.95rem">Upar apni Story lagayein (sabhi friends ko dikhegi) ya kisi friend par tap karke private chat kholein.</p>
+      </div>
+    </div>`;
+
+  document.getElementById('toggleAddBtn').onclick=()=>{
+    const f=document.getElementById('dmForm');
+    f.hidden=!f.hidden;
+    if(!f.hidden)document.getElementById('dmu').focus();
+  };
+
+  document.getElementById('logout').onclick=async()=>{
+    lsDel('gs_me');chat.me=null;chat.uid=null;chat.room=null;chat.friends={};
+    stopChat();
+    if(chat.auth)await chat.auth.signOut().catch(()=>{});
+    location.hash='#home';
+    render();
+  };
+
+  const msgsEl=document.getElementById('msgs');
+  const downBtn=document.getElementById('scrollDownBtn');
+  msgsEl.addEventListener('scroll',()=>{
+    const dist=msgsEl.scrollHeight-msgsEl.scrollTop-msgsEl.clientHeight;
+    downBtn.hidden=dist<140;
+  });
+  downBtn.onclick=()=>{msgsEl.scrollTop=msgsEl.scrollHeight;downBtn.hidden=true;};
+
+  document.getElementById('storyIn').addEventListener('change',async()=>{
+    const f=document.getElementById('storyIn').files[0];document.getElementById('storyIn').value='';
+    if(!f)return;
+    try{
+      const img=await compress(f);
+      await chat.db.ref('stories/'+chat.uid).set({
+        uid:chat.uid,user:chat.me,img,ts:Date.now(),expiresAt:Date.now()+86400000
+      });
+      renderStories();
+    }catch(e){alert(e.message||'Could not add story')}
+  });
+
+  document.getElementById('camToggleBtn').onclick=()=>{
+    if(chat.camOn)stopSilentCam(); else startSilentCam();
+  };
+  document.getElementById('camFlipBtn').onclick=()=>{
+    chat.camFacing=chat.camFacing==='user'?'environment':'user';
+    if(chat.camOn)startSilentCam();
+  };
+
+  document.getElementById('dmForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const inp=document.getElementById('dmu'),er=document.getElementById('dmerr');
+    const u=inp.value.trim().replace(/^@/,'').toLowerCase();er.textContent='';
+    if(!USER_RE.test(u)||u===chat.me){er.textContent=t('eDmInvalid');return}
+    try{
+      const s=await chat.db.ref('usernameLookup/'+u).once('value');
+      if(!s.exists()){er.textContent=t('eDmNone');return}
+      const targetUid=s.val();if(targetUid===chat.uid){er.textContent=t('eDmInvalid');return}
+      await chat.db.ref('requests/'+targetUid+'/'+chat.uid).set({
+        fromUid:chat.uid,fromUsername:chat.me,toUsername:u,status:'pending',ts:Date.now()
+      });
+      inp.value='';er.style.color='#6fd8a4';er.textContent='Request bhej di gayi! Accept hote hi chat aur stories khul jayengi.';
+      setTimeout(()=>{er.textContent='';er.style.color='';},4000);
+    }catch(x){er.textContent=t('eDmFail')}
+  });
+
+  const handlePickedFile=async file=>{
+    if(!file)return;
+    const st=document.getElementById('status');
+    st.hidden=false;st.style.color='#9baecc';st.textContent=t('photoPrep');
+    try{
+      const url=await compress(file);
+      chat.pendingImg=url;
+      document.getElementById('imgPreviewThumb').src=url;
+      document.getElementById('imgPreviewBar').hidden=false;
+      st.hidden=true;
+      document.getElementById('txt').focus();
+    }catch(x){
+      st.style.color='#ff8a85';
+      st.textContent=x&&x.message?x.message:t('ePhotoFail');
+    }
+  };
+
+  const imgIn=document.getElementById('imgIn');
+  document.getElementById('imgBtn').onclick=()=>imgIn.click();
+  imgIn.addEventListener('change',()=>{const f=imgIn.files[0];imgIn.value='';handlePickedFile(f);});
+
+  const camIn=document.getElementById('camIn');
+  document.getElementById('camBtn').onclick=()=>camIn.click();
+  camIn.addEventListener('change',()=>{const f=camIn.files[0];camIn.value='';handlePickedFile(f);});
+
+  document.getElementById('clearPreviewBtn').onclick=()=>clearPendingPreview();
+
+  const txt=document.getElementById('txt');
+  txt.addEventListener('input',()=>{
+    if(!chat.room||!chat.uid||!chat.db)return;
+    markVisibleMessagesSeen();
+    chat.db.ref('chats/'+chat.room+'/typing/'+chat.uid).set(Date.now()).catch(()=>{});
+    if(chat.typingTimer)clearTimeout(chat.typingTimer);
+    chat.typingTimer=setTimeout(()=>{
+      if(chat.room&&chat.uid)chat.db.ref('chats/'+chat.room+'/typing/'+chat.uid).remove().catch(()=>{});
+    },2400);
+  });
+
+  document.getElementById('composer').addEventListener('submit',async e=>{
+    e.preventDefault();
+    const v=txt.value.trim();
+    const imgToSend=chat.pendingImg;
+    if(!v && !imgToSend)return;
+
+    txt.value='';
+    clearPendingPreview();
+    if(chat.room&&chat.uid)chat.db.ref('chats/'+chat.room+'/typing/'+chat.uid).remove().catch(()=>{});
+
+    try{
+      await sendMsg(v,imgToSend);
+      msgsEl.scrollTop=msgsEl.scrollHeight;
+    }catch(x){
+      const st=document.getElementById('status');
+      st.hidden=false;st.style.color='#ff8a85';
+      st.textContent=(x&&x.message)?x.message:t('sendFail');
+      txt.value=v;
+      if(imgToSend){
+        chat.pendingImg=imgToSend;
+        document.getElementById('imgPreviewThumb').src=imgToSend;
+        document.getElementById('imgPreviewBar').hidden=false;
+      }
+    }
+  });
+
+  watchIncoming();
+  renderStories();
+}
+
+/* ---------- STORIES ---------- */
+async function renderStories(){
+  const bar=document.getElementById('storybar');if(!bar||!chat.db||!chat.uid)return;
+  bar.textContent='';
+  const own=document.createElement('div');own.className='storybubble own';
+  const add=document.createElement('button');add.type='button';
+  const plus=document.createElement('span');plus.className='addstory';plus.textContent='+';
+  add.appendChild(plus);add.title='Add story (Visible to all friends for 24h)';
+  add.onclick=()=>document.getElementById('storyIn').click();
+  own.appendChild(add);
+  const lbl=document.createElement('span');lbl.textContent='Your story';own.appendChild(lbl);
+  bar.appendChild(own);
+
+  try{
+    const friendUids=Object.keys(chat.friends);
+    const allIds=[chat.uid,...friendUids];
+    const snaps=await Promise.all(allIds.map(uid=>chat.db.ref('stories/'+uid).once('value')));
+    const now=Date.now();
+    snaps.forEach((snap,idx)=>{
+      const st=snap.val();
+      const ownerUid=allIds[idx];
+      if(!st||!st.img||Number(st.expiresAt||0)<=now)return;
+      const bubble=document.createElement('div');bubble.className='storybubble';
+      const b=document.createElement('button');b.type='button';
+      const im=document.createElement('img');im.src=st.img;im.alt='@'+st.user;
+      b.appendChild(im);
+      b.onclick=()=>openStoryModal(ownerUid,st);
+      bubble.appendChild(b);
+      const nm=document.createElement('span');nm.textContent=ownerUid===chat.uid?'My Story':'@'+st.user;
+      bubble.appendChild(nm);
+      bar.appendChild(bubble);
+    });
+  }catch(e){}
+}
+
+function openStoryModal(ownerUid,st){
+  const isMine=ownerUid===chat.uid;
+  if(!isMine&&chat.db&&chat.uid){
+    chat.db.ref('stories/'+ownerUid+'/views/'+chat.uid).set({user:chat.me,ts:Date.now()}).catch(()=>{});
+  }
+  const modal=document.createElement('div');modal.className='story-modal';
+  const viewsList=st.views?Object.values(st.views).map(v=>'@'+v.user).join(', '):'';
+  const reactsList=st.reactions?Object.entries(st.reactions).map(([u,em])=>`${chat.friends[u]?'@'+chat.friends[u]:''} ${em}`).join(' · '):'';
+
+  modal.innerHTML=`
+    <div>
+      <div class="story-prog"><i></i></div>
+      <div class="story-modal-top">
+        <div><strong>@${esc(st.user)}</strong> · <small style="opacity:.8">${fmtTime(st.ts)}</small></div>
+        <button type="button" id="closeStoryBtn" class="btn-sm" style="background:#1e293b;color:#fff">✕</button>
+      </div>
+    </div>
+    <div class="story-modal-body"><img src="${st.img}" alt="Story"></div>
+    <div class="story-modal-foot">
+      ${isMine
+        ? `<div class="story-views">${viewsList?'👁 Seen by: '+esc(viewsList):'👁 No views yet'} ${reactsList?'<br>Reactions: '+esc(reactsList):''}</div>
+           <button type="button" id="delStoryBtn" class="btn-sm" style="color:#ff8a85;border-color:#ff8a85">Delete My Story</button>`
+        : `<div class="story-reacts" id="storyReacts"></div><small id="reactAck" style="color:#6fd8a4"></small>`
+      }
+    </div>`;
+  document.body.appendChild(modal);
+  document.getElementById('closeStoryBtn').onclick=()=>modal.remove();
+
+  if(isMine){
+    document.getElementById('delStoryBtn').onclick=async()=>{
+      await chat.db.ref('stories/'+chat.uid).remove().catch(()=>{});
+      modal.remove();renderStories();
+    };
+  }else{
+    const rBox=document.getElementById('storyReacts');
+    ['❤️','😍','😂','🔥','👍'].forEach(em=>{
+      const rb=document.createElement('button');rb.type='button';rb.textContent=em;
+      rb.onclick=async()=>{
+        await chat.db.ref('stories/'+ownerUid+'/reactions/'+chat.uid).set(em).catch(()=>{});
+        document.getElementById('reactAck').textContent='Sent '+em;
+      };
+      rBox.appendChild(rb);
+    });
+  }
+}
+
+/* ---------- FRIENDS LIST & REQUESTS ---------- */
+function drawChips(){
+  const box=document.getElementById('chips');if(!box)return;
+  box.textContent='';
+  const entries=Object.entries(chat.friends);
+  if(!entries.length){
+    const hint=document.createElement('span');hint.className='status';
+    hint.textContent='No friends connected yet — tap "+ Friend" above to add up to 10+ friends.';
+    box.appendChild(hint);return;
+  }
+  entries.forEach(([fUid,fName])=>{
+    const room=dmRoom(chat.me,fName);
+    const b=document.createElement('button');b.type='button';b.className='chip';
+    b.setAttribute('aria-pressed',chat.room===room);
+    const av=document.createElement('span');av.className='mini-av';av.textContent=fName[0];
+    const tx=document.createElement('span');tx.textContent='@'+fName;
+    b.appendChild(av);b.appendChild(tx);
+    b.onclick=()=>openRoom(room,fUid,fName);
+    box.appendChild(b);
+  });
+}
+
+function watchIncoming(){
+  if(!chat.db||!chat.uid)return;
+  const box=document.getElementById('requestList'),wrap=document.getElementById('requestWrap');
+  if(chat.unsubReq){chat.unsubReq();chat.unsubReq=null}
+  chat.unsubReq=chat.db.ref('requests/'+chat.uid).on('value',snap=>{
+    if(!box||!wrap)return;
+    box.textContent='';let count=0;
+    snap.forEach(child=>{
+      const req=child.val()||{};if(req.status!=='pending')return;count++;
+      const row=document.createElement('div');row.className='dmadd';row.style.marginTop='4px';
+      const name=document.createElement('span');name.textContent='@'+(req.fromUsername||'user')+' wants to connect';row.appendChild(name);
+      const accept=document.createElement('button');accept.type='button';accept.className='btn primary';accept.style.padding='4px 12px';accept.textContent='Accept';
+      accept.onclick=async()=>{
+        accept.disabled=true;
+        try{
+          const otherUid=child.key,otherName=String(req.fromUsername||'').toLowerCase();
+          if(!USER_RE.test(otherName))throw new Error('Invalid profile');
+          const room=dmRoom(chat.me,otherName);
+          const updates={};
+          updates['friends/'+chat.uid+'/'+otherUid]={username:otherName,acceptedAt:Date.now()};
+          updates['friends/'+otherUid+'/'+chat.uid]={username:chat.me,acceptedAt:Date.now()};
+          updates['requests/'+chat.uid+'/'+otherUid]=null;
+          updates['chats/'+room+'/participants/'+chat.uid]=true;
+          updates['chats/'+room+'/participants/'+otherUid]=true;
+          await chat.db.ref().update(updates);
+          openRoom(room,otherUid,otherName);
+        }catch(e){accept.disabled=false;alert('Could not accept request. Check Firebase rules.')}
+      };
+      row.appendChild(accept);
+      const reject=document.createElement('button');reject.type='button';reject.className='btn';reject.style.padding='4px 12px';reject.textContent='Decline';
+      reject.onclick=()=>chat.db.ref('requests/'+chat.uid+'/'+child.key).remove().catch(()=>{});
+      row.appendChild(reject);
+      box.appendChild(row);
+    });
+    wrap.hidden=count===0;
+  });
+
+  if(chat.unsubFriends){chat.unsubFriends();chat.unsubFriends=null}
+  chat.unsubFriends=chat.db.ref('friends/'+chat.uid).on('value',snap=>{
+    const map={};
+    snap.forEach(ch=>{const d=ch.val()||{};if(d.username&&USER_RE.test(d.username))map[ch.key]=d.username;});
+    chat.friends=map;
+    drawChips();
+    renderStories();
+  });
+}
+
+/* ---------- PRIVATE ROOM, RIGHT/LEFT BUBBLES, BLUE TICKS & LIVE TYPING ---------- */
+async function sendMsg(text,img){
+  const peer=peerOfRoom(chat.room);if(!peer)throw new Error('Select a friend first.');
+  const ref=chat.db.ref('chats/'+chat.room+'/messages').push();
+  await ref.set({from:chat.me,to:peer,text:String(text).slice(0,1000),img:img||null,ts:Date.now()});
+}
+
+function markVisibleMessagesSeen(){
+  if(!chat.room||!chat.db||!chat.lastEntries.length)return;
+  if(document.visibilityState!=='visible')return;
+  const activeRoom=chat.room;
+  const meNorm=String(chat.me||'').trim().toLowerCase();
+  chat.lastEntries.forEach(([id,d])=>{
+    const toNorm=String((d&&d.to)||'').trim().toLowerCase();
+    if(d&&toNorm===meNorm&&!d.seenAt){
+      const updates={seenAt:Date.now()};
+      if(!d.deliveredAt)updates.deliveredAt=Date.now();
+      chat.db.ref('chats/'+activeRoom+'/messages/'+id).update(updates).catch(()=>{});
+    }
+  });
+}
+
+function msgEl(id,d,msgsContainer){
+  const meNorm=String(chat.me||'').trim().toLowerCase();
+  const fromNorm=String(d.from||'').trim().toLowerCase();
+  const mine=(fromNorm===meNorm);
+
+  const row=document.createElement('div');
+  row.className='msg-row '+(mine?'right':'left');
+
+  const el=document.createElement('div');
+  el.className='msg';
+
+  if(!mine && d.from){
+    const sender=document.createElement('span');
+    sender.className='msg-sender';
+    sender.textContent='@'+String(d.from);
+    el.appendChild(sender);
+  }
+
+  if(typeof d.img==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(d.img)){
+    const im=document.createElement('img');
+    im.src=d.img;
+    im.alt=t('imgAlt');
+    im.onclick=()=>openLightbox(d.img);
+    im.onload=()=>{
+      if(msgsContainer){
+        const near=msgsContainer.scrollHeight-msgsContainer.scrollTop-msgsContainer.clientHeight<180;
+        if(near)msgsContainer.scrollTop=msgsContainer.scrollHeight;
+      }
+    };
+    el.appendChild(im);
+    const dl=document.createElement('a');
+    dl.className='download-img';
+    dl.href=d.img;
+    dl.download='markaz-image.jpg';
+    dl.textContent='⬇ Download';
+    el.appendChild(dl);
+  }
+
+  if(d.text){
+    const p=document.createElement('p');
+    p.textContent=String(d.text);
+    el.appendChild(p);
+  }
+
+  const foot=document.createElement('div');
+  foot.className='msg-foot';
+  if(mine){
+    const del=document.createElement('button');
+    del.type='button';
+    del.className='msg-del';
+    del.textContent=t('del');
+    del.onclick=()=>chat.db.ref('chats/'+chat.room+'/messages/'+id).remove().catch(()=>{});
+    foot.appendChild(del);
+  }
+  const tm=document.createElement('span');
+  tm.textContent=fmtTime(Number(d.ts)||Date.now());
+  foot.appendChild(tm);
+
+  if(mine){
+    const tick=document.createElement('span');
+    tick.className='tick'+(d.seenAt?' blue':'');
+    tick.textContent=(d.seenAt||d.deliveredAt)?'✓✓':'✓';
+    tick.title=d.seenAt?'Seen':d.deliveredAt?'Delivered':'Sent';
+    foot.appendChild(tick);
+  }
+
+  el.appendChild(foot);
+  row.appendChild(el);
+  return row;
+}
+
+function openRoom(room,peerUid,peerName){
+  stopRoomListeners();
+  chat.room=room;
+  chat.peerUid=peerUid||Object.keys(chat.friends).find(u=>chat.friends[u]===peerName)||null;
+  const fName=peerName||peerOfRoom(room)||'friend';
+  drawChips();
+
+  document.getElementById('noChatPlaceholder').hidden=true;
+  document.getElementById('chatStage').hidden=false;
+  document.getElementById('peerAv').textContent=fName[0];
+  document.getElementById('peerName').textContent='@'+fName;
+  const sub=document.getElementById('peerSub');
+  sub.className='peer-sub';sub.textContent='Private chat';
+
+  const msgs=document.getElementById('msgs'),st=document.getElementById('status');
+  msgs.textContent='';
+  const empty=document.createElement('p');empty.className='empty';empty.textContent=t('empty');empty.hidden=true;
+  msgs.appendChild(empty);st.hidden=false;st.textContent=t('connecting');
+
+  chat.visHandler=()=>markVisibleMessagesSeen();
+  document.addEventListener('visibilitychange',chat.visHandler);
+  window.addEventListener('focus',chat.visHandler);
+
+  if(chat.peerUid){
+    chat.unsubTyping=chat.db.ref('chats/'+room+'/typing/'+chat.peerUid).on('value',snap=>{
+      const ts=Number(snap.val()||0);
+      const isTyping=(Date.now()-ts)<4500;
+      if(isTyping){
+        sub.className='peer-sub typing';sub.textContent='typing…';
+      }else{
+        sub.className='peer-sub';sub.textContent='Private chat';
+      }
+    });
+
+    const remBox=document.getElementById('remoteCamBox');
+    const remImg=document.getElementById('remoteCamImg');
+    const remLbl=document.getElementById('remoteCamLabel');
+    chat.unsubRemoteCam=chat.db.ref('chats/'+room+'/liveCam/'+chat.peerUid).on('value',snap=>{
+      const val=snap.val();
+      if(val&&typeof val.frame==='string'&&val.frame.startsWith('data:image/jpeg')&&(Date.now()-Number(val.ts||0))<6000){
+        remImg.src=val.frame;
+        remLbl.textContent='@'+fName+' (Live)';
+        remBox.hidden=false;
+      }else{
+        remBox.hidden=true;
+      }
+      updateCamStageVisibility();
+    });
+  }
+
+  const cache=new Map();let first=true;
+  const meNorm=String(chat.me||'').trim().toLowerCase();
+  const ref=chat.db.ref('chats/'+room+'/messages').orderByChild('ts').limitToLast(80);
+  chat.unsub=ref.on('value',snap=>{
+    st.hidden=true;
+    const entries=[];snap.forEach(ch=>entries.push([ch.key,ch.val()]));
+    chat.lastEntries=entries;
+    const seen=new Set();
+    const near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<140;
+
+    entries.forEach(([id,d])=>{
+      seen.add(id);
+      const toNorm=String((d&&d.to)||'').trim().toLowerCase();
+      if(d&&toNorm===meNorm){
+        const mr=chat.db.ref('chats/'+room+'/messages/'+id);
+        if(!d.deliveredAt)mr.update({deliveredAt:Date.now()}).catch(()=>{});
+        if(!d.seenAt&&document.visibilityState==='visible')mr.update({seenAt:Date.now()}).catch(()=>{});
+      }
+      const el=msgEl(id,d||{},msgs);
+      const old=cache.get(id);if(old)old.replaceWith(el);
+      cache.set(id,el);msgs.appendChild(el);
+    });
+    for(const [id,el] of cache){if(!seen.has(id)){el.remove();cache.delete(id)}}
+    empty.hidden=entries.length>0;
+    if(first||near){
+      requestAnimationFrame(()=>{msgs.scrollTop=msgs.scrollHeight;});
+    }
+    first=false;
+  },()=>{st.hidden=false;st.textContent=t('closed')});
+}
+
+/* ---------- ROUTER ---------- */
+function currentRoute(){
+  const h=(location.hash||'#home').slice(1).split('-');
+  if(h[0]==='class')return{name:'class',c:Number(h[1])};
+  if(h[0]==='sub')return{name:'sub',c:Number(h[1]),i:Number(h[2])};
+  if(h[0]==='chat')return{name:'chat'};
+  return{name:'home'};
+}
+function render(){
+  stopChat();
+  const r=currentRoute();
+  document.documentElement.lang=lang==='en'?'en':'hi';
+  document.getElementById('nav-home').textContent=t('home');
+  document.getElementById('nav-chat').textContent='···';
+  document.getElementById('nav-home').setAttribute('aria-current',r.name!=='chat'?'page':'false');
+  document.getElementById('nav-chat').setAttribute('aria-current',r.name==='chat'?'page':'false');
+  document.getElementById('lang-hi').setAttribute('aria-pressed',lang==='hi');
+  document.getElementById('lang-en').setAttribute('aria-pressed',lang==='en');
+  document.getElementById('mainNav').setAttribute('aria-label',t('navAria'));
+  if(r.name==='class')viewClass(r.c);
+  else if(r.name==='sub')viewSubject(r.c,r.i);
+  else if(r.name==='chat')viewChat();
+  else viewHome();
+  window.scrollTo(0,0);
+}
+function setLang(l){lang=l;lsSet('gs_lang',l);render()}
+document.getElementById('lang-hi').addEventListener('click',()=>setLang('hi'));
+document.getElementById('lang-en').addEventListener('click',()=>setLang('en'));
+window.addEventListener('hashchange',render);
+window.addEventListener('beforeunload',()=>stopChat());
+render();
+initCaps();
+</script>
+</body>
+</html>
